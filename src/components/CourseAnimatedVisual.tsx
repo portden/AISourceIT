@@ -1,5 +1,14 @@
-import { motion, useReducedMotion } from 'motion/react';
+import {
+  AnimatePresence,
+  motion,
+  useAnimationFrame,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+} from 'motion/react';
+import { PointerEvent, useEffect, useRef, useState } from 'react';
 import { Course, Language } from '../types/i18n';
+import { SceneAtmosphereCanvas } from './SceneAtmosphereCanvas';
 
 interface CourseAnimatedVisualProps {
   course: Course;
@@ -10,45 +19,124 @@ const EASE_SMOOTH = [0.42, 0, 0.58, 1] as const;
 
 export function CourseAnimatedVisual({ course, lang }: CourseAnimatedVisualProps) {
   const prefersReduced = useReducedMotion() ?? false;
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const isHoveredRef = useRef(false);
+  const isVisibleRef = useRef(true);
+
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rotateX = useSpring(rawRotateX, { stiffness: 120, damping: 20, mass: 0.6 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 120, damping: 20, mass: 0.6 });
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || prefersReduced) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        isVisibleRef.current = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [prefersReduced]);
+
+  // Smooth autonomous 3D spatial figure-8 orbit when not hovered
+  useAnimationFrame((timeMs) => {
+    if (prefersReduced || !isVisibleRef.current || isHoveredRef.current) return;
+    const t = timeMs / 1000;
+    const phase =
+      course.id === 'prompt-creative'
+        ? 0
+        : course.id === 'ai-automation'
+        ? 1.4
+        : course.id === 'ai-engineering'
+        ? 2.8
+        : 4.1;
+    rawRotateY.set(Math.sin(t * 0.65 + phase) * 2.1);
+    rawRotateX.set(Math.cos(t * 0.5 + phase) * 1.4);
+  });
+
+  const handlePointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (prefersReduced || !stageRef.current) return;
+    isHoveredRef.current = true;
+    const rect = stageRef.current.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    rawRotateY.set(nx * 7.5);
+    rawRotateX.set(-ny * 5.5);
+  };
+
+  const handlePointerLeave = () => {
+    isHoveredRef.current = false;
+  };
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-slate-900/5 select-none">
-      {/* Shared container keeps photographic sharpness 100% intact and overlays pixel-locked */}
+    <div
+      ref={stageRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative h-full w-full overflow-hidden bg-slate-950 select-none"
+      style={{ perspective: '950px' }}
+    >
       <motion.div
         className="relative h-full w-full"
-        animate={prefersReduced ? undefined : { scale: [1, 1.024, 1] }}
-        transition={
+        style={
           prefersReduced
             ? undefined
-            : { duration: 15, repeat: Infinity, ease: EASE_SMOOTH }
+            : {
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d',
+              }
         }
       >
-        <img
-          src={course.imageSrc}
-          alt={course.imageAlt[lang]}
-          loading="lazy"
-          referrerPolicy="no-referrer"
-          className="h-full w-full object-cover object-center"
-        />
+        {/* Depth Plane 0: Crisp original photography + surface-locked light highlights */}
+        <div
+          className="absolute inset-0 h-full w-full"
+          style={{ transform: 'translateZ(0px) scale(1.06)' }}
+        >
+          <img
+            src={course.imageSrc}
+            alt={course.imageAlt[lang]}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            className="h-full w-full object-cover object-center"
+          />
+          <SurfaceHighlightOverlay courseId={course.id} reduced={prefersReduced} />
+        </div>
 
-        {/* Landmark-locked AR/UI effects matching exact screens, hands, glass sketches & models */}
-        <SceneActionOverlay courseId={course.id} lang={lang} reduced={prefersReduced} />
+        {/* Depth Plane 1: 60fps Volumetric Canvas atmosphere (sunbeams, glass sweep, lamp aura, daylight) */}
+        <div
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          style={{ transform: 'translateZ(14px) scale(1.04)' }}
+        >
+          <SceneAtmosphereCanvas courseId={course.id} reducedMotion={prefersReduced} />
+        </div>
+
+        {/* Depth Plane 2: Floating 3D Foreground Interactive Kinetic Stage */}
+        <div
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          style={{ transform: 'translateZ(36px)' }}
+        >
+          <KineticStageDeck courseId={course.id} lang={lang} reduced={prefersReduced} />
+        </div>
       </motion.div>
     </div>
   );
 }
 
-function SceneActionOverlay({
+/* Pixel-locked subtle surface highlights anchored strictly to physical screens, glass & models */
+function SurfaceHighlightOverlay({
   courseId,
-  lang,
   reduced,
 }: {
   courseId: string;
-  lang: Language;
   reduced: boolean;
 }) {
+  if (reduced) return null;
+
   switch (courseId) {
-    /* 1. PROMPT STUDIO: Exact wireframe mobile selection + Feedback highlight + stylus touch + iPad sync */
     case 'prompt-creative':
       return (
         <svg
@@ -57,90 +145,31 @@ function SceneActionOverlay({
           className="pointer-events-none absolute inset-0 h-full w-full"
           fill="none"
         >
-          <defs>
-            <clipPath id="prompt-tablet-clip">
-              <polygon points="175,213 236,242 216,257 153,227" />
-            </clipPath>
-            <linearGradient id="prompt-sweep-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="rgba(0, 174, 239, 0)" />
-              <stop offset="50%" stopColor="rgba(0, 174, 239, 0.34)" />
-              <stop offset="100%" stopColor="rgba(0, 174, 239, 0)" />
-            </linearGradient>
-          </defs>
-
-          {/* Exact step-by-step highlight across the 4 User Journey wireframe phone screens */}
-          {!reduced && (
-            <motion.rect
-              width="16"
-              height="44"
-              rx="2.5"
-              stroke="#00AEEF"
-              strokeWidth="1.8"
-              fill="rgba(0, 174, 239, 0.14)"
-              animate={{
-                x: [63, 84, 106, 126, 63],
-                y: [114, 113, 112, 111, 114],
-              }}
-              transition={{ duration: 4.8, repeat: Infinity, ease: EASE_SMOOTH }}
-            />
-          )}
-
-          {/* Subtle active wireframe card glow in the Feedback panel (top-right of Dell monitor) */}
           <motion.rect
-            x="161"
-            y="109"
-            width="17"
-            height="19"
-            rx="2"
-            stroke="#F58220"
-            strokeWidth="1.4"
-            fill="rgba(245, 130, 32, 0.12)"
-            animate={reduced ? { opacity: 0.45 } : { opacity: [0.15, 0.85, 0.25, 0.15] }}
-            transition={reduced ? undefined : { duration: 4.8, repeat: Infinity, ease: EASE_SMOOTH }}
+            width="16"
+            height="44"
+            rx="2.5"
+            stroke="#00AEEF"
+            strokeWidth="1.6"
+            fill="rgba(0, 174, 239, 0.14)"
+            animate={{
+              x: [63, 84, 106, 126, 63],
+              y: [114, 113, 112, 111, 114],
+            }}
+            transition={{ duration: 4.8, repeat: Infinity, ease: EASE_SMOOTH }}
           />
-
-          {/* Interactive stylus tip pulse locked directly at white Apple Pencil tip (124, 137.5) */}
-          {!reduced && (
-            <>
-              <motion.circle
-                cx="124"
-                cy="137.5"
-                r="6"
-                stroke="#00AEEF"
-                strokeWidth="1.8"
-                animate={{ r: [3, 13], opacity: [0.9, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: 'easeOut' }}
-              />
-              <motion.circle
-                cx="124"
-                cy="137.5"
-                r="2.2"
-                fill="#F58220"
-                animate={{ opacity: [0.5, 1, 0.5] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: EASE_SMOOTH }}
-              />
-            </>
-          )}
-
-          {/* Synced diagonal scan highlight across her handheld iPad wireframe screen */}
-          {!reduced && (
-            <g clipPath="url(#prompt-tablet-clip)">
-              <motion.rect
-                x="145"
-                y="206"
-                width="26"
-                height="62"
-                fill="url(#prompt-sweep-grad)"
-                transform="rotate(24 190 235)"
-                animate={{ x: [142, 224, 142] }}
-                transition={{ duration: 3.4, repeat: Infinity, ease: EASE_SMOOTH }}
-              />
-            </g>
-          )}
+          <motion.circle
+            cx="124"
+            cy="137.5"
+            r="6"
+            stroke="#00AEEF"
+            strokeWidth="1.6"
+            animate={{ r: [3, 13], opacity: [0.85, 0] }}
+            transition={{ duration: 1.7, repeat: Infinity, ease: 'easeOut' }}
+          />
         </svg>
       );
 
-    /* 2. AUTOMATION GLASS WALL: Live AR glow directly tracing the real marker lines + fingertip + man's tablet chart */
     case 'ai-automation':
       return (
         <svg
@@ -150,193 +179,53 @@ function SceneActionOverlay({
           fill="none"
         >
           <defs>
-            <clipPath id="auto-tablet-clip">
+            <clipPath id="auto-tab-clip">
               <polygon points="186,252 262,240 248,266 176,274" />
             </clipPath>
           </defs>
-
-          {/* Animated cyan trace along the real hand-drawn upper wireframe rectangle on glass */}
-          {!reduced && (
-            <motion.path
-              d="M 326 42 L 392 42 L 392 77 L 326 77 Z"
-              stroke="#00AEEF"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeDasharray="24 180"
-              animate={{ strokeDashoffset: [204, 0] }}
-              transition={{ duration: 2.6, repeat: Infinity, ease: 'linear' }}
-            />
-          )}
-
-          {/* Animated cyan & orange traces directly following the marker-drawn glass triangle */}
-          <path
+          <motion.path
             d="M 332 145 L 374 109 L 394 145 Z"
-            stroke="rgba(0, 174, 239, 0.25)"
-            strokeWidth="1.5"
+            stroke="#F58220"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeDasharray="20 120"
+            animate={{ strokeDashoffset: [140, 0] }}
+            transition={{ duration: 1.9, repeat: Infinity, ease: 'linear' }}
           />
-          {!reduced && (
-            <motion.path
-              d="M 332 145 L 374 109 L 394 145 Z"
-              stroke="#F58220"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeDasharray="22 118"
-              animate={{ strokeDashoffset: [140, 0] }}
-              transition={{ duration: 1.85, repeat: Infinity, ease: 'linear' }}
-            />
-          )}
-
-          {/* Active AR trace along the lower hand-drawn schematic arrow lines below her hand */}
-          {!reduced && (
-            <motion.path
-              d="M 338 202 L 378 170 L 408 222"
-              stroke="#00AEEF"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeDasharray="16 96"
-              animate={{ strokeDashoffset: [112, 0] }}
-              transition={{ duration: 1.9, repeat: Infinity, ease: 'linear', delay: 0.4 }}
-            />
-          )}
-
-          {/* Link connecting the triangle vertex directly to clean open-glass micro-nodes on the right */}
-          {!reduced && (
-            <motion.path
-              d="M 394 145 C 408 145, 410 112, 420 112"
-              stroke="#00AEEF"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeDasharray="10 38"
-              animate={{ strokeDashoffset: [48, 0] }}
-              transition={{ duration: 1.3, repeat: Infinity, ease: 'linear' }}
-            />
-          )}
-
-          {/* Compact floating workflow chips cleanly in open glass strip (zero hand obstruction) */}
-          <motion.g
-            animate={reduced ? undefined : { y: [0, -2, 0] }}
-            transition={reduced ? undefined : { duration: 2.6, repeat: Infinity, ease: EASE_SMOOTH }}
-          >
-            <rect
-              x="420"
-              y="92"
-              width="50"
-              height="38"
-              rx="9"
-              fill="rgba(245, 130, 32, 0.92)"
-              stroke="rgba(255,255,255,0.6)"
-              strokeWidth="1"
-            />
-            <text
-              x="445"
-              y="109"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize="9"
-              fontWeight="800"
-              fontFamily="Manrope, sans-serif"
-            >
-              n8n AI
-            </text>
-            <text
-              x="445"
-              y="121"
-              textAnchor="middle"
-              fill="rgba(255,255,255,0.92)"
-              fontSize="7.5"
-              fontWeight="600"
-              fontFamily="Onest, sans-serif"
-            >
-              {lang === 'uk' ? 'Агент' : 'Агент'}
-            </text>
-          </motion.g>
-
-          <motion.g
-            animate={reduced ? undefined : { y: [0, 2, 0] }}
-            transition={
-              reduced ? undefined : { duration: 2.6, repeat: Infinity, ease: EASE_SMOOTH, delay: 0.6 }
-            }
-          >
-            <rect
-              x="420"
-              y="142"
-              width="50"
-              height="34"
-              rx="9"
-              fill="rgba(11, 31, 51, 0.88)"
-              stroke="rgba(0, 174, 239, 0.55)"
-              strokeWidth="1"
-            />
-            <text
-              x="445"
-              y="157"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize="8.5"
-              fontWeight="800"
-              fontFamily="Manrope, sans-serif"
-            >
-              CRM
-            </text>
-            <rect x="428" y="164" width="34" height="3.5" rx="1.75" fill="rgba(255,255,255,0.22)" />
-            <motion.rect
-              x="428"
-              y="164"
-              width="28"
-              height="3.5"
-              rx="1.75"
-              fill="#00AEEF"
-              style={{ transformOrigin: '428px 165.75px' }}
-              animate={reduced ? undefined : { scaleX: [0.25, 1, 0.25] }}
-              transition={reduced ? undefined : { duration: 2.2, repeat: Infinity, ease: EASE_SMOOTH }}
-            />
-          </motion.g>
-
-          {/* Finger tap pulse locked directly on her pointing fingertip (384, 136) */}
-          {!reduced && (
-            <>
-              <motion.circle
-                cx="384"
-                cy="136"
-                r="8"
-                stroke="#F58220"
-                strokeWidth="1.9"
-                animate={{ r: [4, 16], opacity: [0.9, 0] }}
-                transition={{ duration: 1.65, repeat: Infinity, ease: 'easeOut' }}
-              />
-              <circle cx="384" cy="136" r="2.2" fill="#00AEEF" />
-            </>
-          )}
-
-          {/* Synced live bars right over the chart on the man's tablet screen */}
-          <g clipPath="url(#auto-tablet-clip)">
-            {[
-              { x: 207, y: 256, h: 8, d: 0 },
-              { x: 214, y: 253, h: 11, d: 0.25 },
-              { x: 221, y: 250, h: 14, d: 0.5 },
-              { x: 228, y: 247, h: 16, d: 0.75 },
-            ].map((bar) => (
+          <motion.circle
+            cx="384"
+            cy="136"
+            r="7"
+            stroke="#F58220"
+            strokeWidth="1.8"
+            animate={{ r: [4, 15], opacity: [0.85, 0] }}
+            transition={{ duration: 1.7, repeat: Infinity, ease: 'easeOut' }}
+          />
+          <g clipPath="url(#auto-tab-clip)">
+            {[207, 214, 221, 228].map((bx, idx) => (
               <motion.rect
-                key={bar.x}
-                x={bar.x}
-                y={bar.y}
+                key={bx}
+                x={bx}
+                y={256 - idx * 3}
                 width="4"
-                height={bar.h}
-                rx="1.2"
+                height={8 + idx * 2.5}
+                rx="1"
                 fill="#00AEEF"
                 transform="rotate(-8 218 258)"
-                style={{ transformOrigin: `${bar.x + 2}px ${bar.y + bar.h}px` }}
-                animate={reduced ? { opacity: 0.55 } : { scaleY: [0.4, 1, 0.5, 0.4], opacity: [0.45, 0.9, 0.6, 0.45] }}
-                transition={
-                  reduced ? undefined : { duration: 2.1, repeat: Infinity, ease: EASE_SMOOTH, delay: bar.d }
-                }
+                style={{ transformOrigin: `${bx + 2}px ${264}px` }}
+                animate={{ scaleY: [0.4, 1, 0.5, 0.4] }}
+                transition={{
+                  duration: 2.0,
+                  repeat: Infinity,
+                  ease: EASE_SMOOTH,
+                  delay: idx * 0.25,
+                }}
               />
             ))}
           </g>
         </svg>
       );
 
-    /* 3. DEV NIGHT WORKSPACE: Perspective-locked IDE line scan, AI ghost completion, terminal output & RGB keyboard */
     case 'ai-engineering':
       return (
         <svg
@@ -346,131 +235,45 @@ function SceneActionOverlay({
           fill="none"
         >
           <defs>
-            <clipPath id="dev-left-clip">
+            <clipPath id="eng-left-clip">
               <polygon points="48,96 128,90 130,192 52,222" />
             </clipPath>
-            <clipPath id="dev-right-code-clip">
-              <polygon points="163,97 230,96 230,144 163,146" />
-            </clipPath>
-            <clipPath id="dev-term-clip">
-              <polygon points="140,154 226,151 226,174 140,178" />
-            </clipPath>
-            <clipPath id="dev-kbd-clip">
+            <clipPath id="eng-kbd-clip">
               <polygon points="152,243 212,223 222,238 164,259" />
             </clipPath>
-            <radialGradient id="dev-lamp-glow">
-              <stop offset="0%" stopColor="rgba(245, 165, 65, 0.42)" />
-              <stop offset="100%" stopColor="rgba(245, 165, 65, 0)" />
-            </radialGradient>
-            <linearGradient id="dev-kbd-wave" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id="eng-kbd-grad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="rgba(56, 189, 248, 0)" />
-              <stop offset="50%" stopColor="rgba(56, 189, 248, 0.48)" />
+              <stop offset="50%" stopColor="rgba(56, 189, 248, 0.45)" />
               <stop offset="100%" stopColor="rgba(56, 189, 248, 0)" />
             </linearGradient>
           </defs>
-
-          {/* Subtle warm desk lamp breathe matching actual bulb (40, 64) */}
-          <motion.circle
-            cx="40"
-            cy="64"
-            r="26"
-            fill="url(#dev-lamp-glow)"
-            animate={reduced ? { opacity: 0.3 } : { opacity: [0.22, 0.5, 0.22] }}
-            transition={reduced ? undefined : { duration: 3.6, repeat: Infinity, ease: EASE_SMOOTH }}
-          />
-
-          {/* Left monitor: crisp IDE active-line highlight scanning the vertical code column */}
-          {!reduced && (
-            <g clipPath="url(#dev-left-clip)">
-              <motion.rect
-                x="68"
-                width="54"
-                height="4"
-                rx="1.5"
-                fill="rgba(56, 189, 248, 0.34)"
-                transform="skewY(-7)"
-                animate={{ y: [116, 146, 174, 128, 116] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: EASE_SMOOTH }}
-              />
-            </g>
-          )}
-
-          {/* Right monitor code editor: realistic slim AI autocomplete lines strictly inside editor box */}
-          <g clipPath="url(#dev-right-code-clip)" transform="skewY(-1.5)">
-            {[
-              { x: 168, y: 109, w: 46, color: '#38BDF8', delay: 0 },
-              { x: 174, y: 117, w: 38, color: '#F58220', delay: 0.35 },
-              { x: 174, y: 125, w: 50, color: '#6BD6FF', delay: 0.7 },
-              { x: 168, y: 133, w: 34, color: '#FFFFFF', delay: 1.05 },
-            ].map((line) => (
-              <motion.rect
-                key={line.y}
-                x={line.x}
-                y={line.y}
-                width={line.w}
-                height="2.4"
-                rx="1.2"
-                fill={line.color}
-                style={{ transformOrigin: `${line.x}px ${line.y + 1}px` }}
-                animate={
-                  reduced
-                    ? { opacity: 0.55 }
-                    : { scaleX: [0.08, 1, 0.95, 0.08], opacity: [0.25, 0.95, 0.85, 0.25] }
-                }
-                transition={
-                  reduced
-                    ? undefined
-                    : { duration: 2.4, repeat: Infinity, ease: EASE_SMOOTH, delay: line.delay }
-                }
-              />
-            ))}
-          </g>
-
-          {/* Right monitor integrated Terminal: blinking cursor + cyan eval status progress */}
-          <g clipPath="url(#dev-term-clip)" transform="skewY(-2.5)">
+          <g clipPath="url(#eng-left-clip)">
             <motion.rect
-              x="144"
-              y="159"
-              width="54"
-              height="2.2"
-              rx="1"
-              fill="#38BDF8"
-              style={{ transformOrigin: '144px 160px' }}
-              animate={reduced ? { opacity: 0.6 } : { scaleX: [0.15, 1, 0.15], opacity: [0.4, 0.9, 0.4] }}
-              transition={reduced ? undefined : { duration: 2.0, repeat: Infinity, ease: EASE_SMOOTH }}
+              x="68"
+              width="52"
+              height="4"
+              rx="1.5"
+              fill="rgba(56, 189, 248, 0.35)"
+              transform="skewY(-7)"
+              animate={{ y: [116, 152, 180, 126, 116] }}
+              transition={{ duration: 4.2, repeat: Infinity, ease: EASE_SMOOTH }}
             />
-            {!reduced && (
-              <motion.rect
-                x="144"
-                y="165"
-                width="3"
-                height="4.5"
-                fill="#F58220"
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 0.9, repeat: Infinity, ease: 'linear' }}
-              />
-            )}
           </g>
-
-          {/* Mechanical keyboard RGB backlight wave directly across keys under his fingers */}
-          {!reduced && (
-            <g clipPath="url(#dev-kbd-clip)">
-              <motion.rect
-                x="146"
-                y="218"
-                width="24"
-                height="44"
-                fill="url(#dev-kbd-wave)"
-                transform="rotate(-17 185 240)"
-                animate={{ x: [148, 206, 148] }}
-                transition={{ duration: 2.2, repeat: Infinity, ease: EASE_SMOOTH }}
-              />
-            </g>
-          )}
+          <g clipPath="url(#eng-kbd-clip)">
+            <motion.rect
+              x="146"
+              y="218"
+              width="24"
+              height="44"
+              fill="url(#eng-kbd-grad)"
+              transform="rotate(-17 185 240)"
+              animate={{ x: [148, 206, 148] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: EASE_SMOOTH }}
+            />
+          </g>
         </svg>
       );
 
-    /* 4. EXECUTIVE LOUNGE: Scale-model vitrine holo scan under his hand + unobstructed dark-wall ROI HUD */
     case 'ai-leadership':
     default:
       return (
@@ -481,162 +284,365 @@ function SceneActionOverlay({
           fill="none"
         >
           <defs>
-            <clipPath id="lead-model-clip">
+            <clipPath id="lead-vitrine-clip">
               <polygon points="15,175 72,163 121,175 121,216 68,225 15,212" />
             </clipPath>
-            <linearGradient id="lead-scan-beam" x1="0%" y1="0%" x2="100%" y2="0%">
+            <linearGradient id="lead-beam" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%" stopColor="rgba(0, 174, 239, 0)" />
-              <stop offset="50%" stopColor="rgba(0, 174, 239, 0.36)" />
+              <stop offset="50%" stopColor="rgba(0, 174, 239, 0.34)" />
               <stop offset="100%" stopColor="rgba(0, 174, 239, 0)" />
             </linearGradient>
           </defs>
-
-          {/* Subtle holographic elevation scan inside the architectural model vitrine (under his gesturing hand) */}
-          {!reduced && (
-            <g clipPath="url(#lead-model-clip)">
-              <motion.rect
-                x="10"
-                y="160"
-                width="20"
-                height="68"
-                fill="url(#lead-scan-beam)"
-                animate={{ x: [12, 108, 12] }}
-                transition={{ duration: 3.8, repeat: Infinity, ease: EASE_SMOOTH }}
-              />
-              <motion.circle
-                cx="66"
-                cy="185"
-                r="2.4"
-                fill="#00AEEF"
-                animate={{ opacity: [0.2, 0.95, 0.2] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: EASE_SMOOTH }}
-              />
-              <motion.circle
-                cx="96"
-                cy="191"
-                r="2.4"
-                fill="#F58220"
-                animate={{ opacity: [0.2, 0.95, 0.2] }}
-                transition={{ duration: 2.4, repeat: Infinity, ease: EASE_SMOOTH, delay: 0.9 }}
-              />
-            </g>
-          )}
-
-          {/* Subtle notebook writing point shimmer where her pen writes */}
-          {!reduced && (
-            <motion.circle
-              cx="244"
-              cy="286"
-              r="5"
-              stroke="#00AEEF"
-              strokeWidth="1.4"
-              animate={{ r: [2, 8], opacity: [0.75, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
+          <g clipPath="url(#lead-vitrine-clip)">
+            <motion.rect
+              x="12"
+              y="160"
+              width="20"
+              height="68"
+              fill="url(#lead-beam)"
+              animate={{ x: [12, 106, 12] }}
+              transition={{ duration: 3.6, repeat: Infinity, ease: EASE_SMOOTH }}
             />
-          )}
-
-          {/* Floating Architectural Glass Analytics HUD strictly inside the dark right-side wall (> 338px) */}
-          <rect
-            x="346"
-            y="42"
-            width="118"
-            height="186"
-            rx="14"
-            fill="rgba(7, 36, 66, 0.78)"
-            stroke="rgba(107, 214, 255, 0.45)"
-            strokeWidth="1.4"
-          />
-
-          {/* Orbiting Zero-Data-Retention AI Ring */}
-          <g transform="translate(405 84)">
-            <motion.circle
-              r="21"
-              stroke="#38BDF8"
-              strokeWidth="1.5"
-              strokeDasharray="7 7"
-              animate={reduced ? undefined : { rotate: 360 }}
-              transition={reduced ? undefined : { duration: 14, repeat: Infinity, ease: 'linear' }}
-            />
-            <motion.circle
-              r="14"
-              stroke="#F58220"
-              strokeWidth="1.4"
-              strokeDasharray="5 5"
-              animate={reduced ? undefined : { rotate: -360 }}
-              transition={reduced ? undefined : { duration: 10, repeat: Infinity, ease: 'linear' }}
-            />
-            <text
-              x="0"
-              y="3.5"
-              textAnchor="middle"
-              fill="#FFFFFF"
-              fontSize="9"
-              fontWeight="800"
-              fontFamily="Manrope, sans-serif"
-            >
-              ROI
-            </text>
           </g>
-
-          <text
-            x="405"
-            y="120"
-            textAnchor="middle"
-            fill="#9BE4FF"
-            fontSize="7.5"
-            fontWeight="700"
-            fontFamily="Onest, sans-serif"
-          >
-            {lang === 'uk' ? 'Безпека та масштаб' : 'Защита и масштаб'}
-          </text>
-
-          {/* Animated Rising 30d / 60d / 90d Strategy Bars */}
-          {[
-            { x: 362, h: 32, label: '30d', color: '#6BD6FF', delay: 0 },
-            { x: 394, h: 52, label: '60d', color: '#00AEEF', delay: 0.3 },
-            { x: 426, h: 72, label: '90d', color: '#F58220', delay: 0.6 },
-          ].map((bar) => (
-            <g key={bar.label}>
-              <motion.rect
-                x={bar.x}
-                y={198 - bar.h}
-                width="22"
-                height={bar.h}
-                rx="5"
-                fill={bar.color}
-                style={{ transformOrigin: `${bar.x + 11}px 198px` }}
-                animate={reduced ? undefined : { scaleY: [0.35, 1, 0.94, 0.35] }}
-                transition={
-                  reduced
-                    ? undefined
-                    : { duration: 3.4, repeat: Infinity, ease: EASE_SMOOTH, delay: bar.delay }
-                }
-              />
-              <text
-                x={bar.x + 11}
-                y="214"
-                textAnchor="middle"
-                fill="#CFE8FA"
-                fontSize="8"
-                fontWeight="700"
-                fontFamily="Manrope, sans-serif"
-              >
-                {bar.label}
-              </text>
-            </g>
-          ))}
-
-          {/* Dynamic ROI Curve Drawing Upward */}
-          <motion.path
-            d="M 366 168 C 390 162, 412 142, 442 114"
-            stroke="#FFFFFF"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            initial={false}
-            animate={reduced ? { pathLength: 1 } : { pathLength: [0.1, 1, 1, 0.1] }}
-            transition={reduced ? undefined : { duration: 3.4, repeat: Infinity, ease: EASE_SMOOTH }}
-          />
         </svg>
       );
   }
+}
+
+/* Shared interval hook driving discrete live UI choreography across all 4 cards */
+function useCycleIndex(count: number, intervalMs: number, disabled: boolean): number {
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    if (disabled) return;
+    const timer = window.setInterval(() => {
+      setIdx((prev) => (prev + 1) % count);
+    }, intervalMs);
+    return () => window.clearInterval(timer);
+  }, [count, intervalMs, disabled]);
+  return idx;
+}
+
+function KineticStageDeck({
+  courseId,
+  lang,
+  reduced,
+}: {
+  courseId: string;
+  lang: Language;
+  reduced: boolean;
+}) {
+  switch (courseId) {
+    case 'prompt-creative':
+      return <PromptStudioStage lang={lang} reduced={reduced} />;
+    case 'ai-automation':
+      return <AutomationPipelineStage lang={lang} reduced={reduced} />;
+    case 'ai-engineering':
+      return <EngineeringCursorStage lang={lang} reduced={reduced} />;
+    case 'ai-leadership':
+    default:
+      return <LeadershipStrategyStage lang={lang} reduced={reduced} />;
+  }
+}
+
+/* 1. PROMPT STUDIO: Live Prompt Typing -> UI Design Layout Morph (top-left over shelf, never covering people) */
+function PromptStudioStage({ lang, reduced }: { lang: Language; reduced: boolean }) {
+  const step = useCycleIndex(3, 3000, reduced);
+  const presets = [
+    {
+      prompt: lang === 'uk' ? 'SaaS-лендінг · чистий UX' : 'SaaS-лендинг · чистый UX',
+      tag: 'UI Grid',
+      accent: '#00AEEF',
+      secondary: '#E0F2FE',
+    },
+    {
+      prompt: lang === 'uk' ? 'Візуал бренду · 3D світло' : 'Визуал бренда · 3D свет',
+      tag: 'Brand',
+      accent: '#F58220',
+      secondary: '#FFEDD5',
+    },
+    {
+      prompt: lang === 'uk' ? 'Рекламний креатив · CTR+' : 'Рекламный креатив · CTR+',
+      tag: 'Ad Pack',
+      accent: '#0B1F33',
+      secondary: '#BAE6FD',
+    },
+  ];
+  const current = presets[step];
+
+  return (
+    <div className="absolute top-2.5 left-2.5 w-[42%] rounded-xl border border-white/60 bg-white/86 p-2 shadow-[0_12px_28px_-10px_rgba(11,31,51,0.35)] backdrop-blur-md">
+      {/* Live typing prompt bar */}
+      <div className="flex items-center justify-between gap-1.5 rounded-lg bg-slate-900 px-2 py-1 text-white">
+        <AnimatePresence mode="wait">
+          <motion.span
+            key={current.prompt}
+            initial={reduced ? undefined : { opacity: 0, clipPath: 'inset(0 100% 0 0)' }}
+            animate={reduced ? undefined : { opacity: 1, clipPath: 'inset(0 0% 0 0)' }}
+            exit={reduced ? undefined : { opacity: 0 }}
+            transition={{ duration: 0.75, ease: EASE_SMOOTH }}
+            className="truncate text-[10px] font-semibold tracking-tight"
+          >
+            {current.prompt}
+          </motion.span>
+        </AnimatePresence>
+        {!reduced && (
+          <motion.span
+            className="h-3 w-0.5 shrink-0 bg-[#F58220]"
+            animate={{ opacity: [1, 0, 1] }}
+            transition={{ duration: 0.8, repeat: Infinity }}
+          />
+        )}
+      </div>
+
+      {/* Live morphing generated UI preview */}
+      <div className="mt-1.5 flex items-center gap-1.5">
+        <motion.div
+          animate={{ backgroundColor: current.secondary }}
+          transition={{ duration: 0.45 }}
+          className="flex flex-1 items-center gap-1.5 rounded-lg p-1.5"
+        >
+          <motion.div
+            animate={{
+              backgroundColor: current.accent,
+              scale: step === 1 ? 1.06 : 1,
+            }}
+            transition={{ duration: 0.45 }}
+            className="h-5 w-6 shrink-0 rounded"
+          />
+          <div className="flex-1 space-y-1">
+            <motion.div
+              animate={{ width: step === 0 ? '88%' : step === 1 ? '68%' : '95%' }}
+              transition={{ duration: 0.5, ease: EASE_SMOOTH }}
+              className="h-1.5 rounded-full bg-slate-800/80"
+            />
+            <motion.div
+              animate={{
+                width: step === 0 ? '58%' : step === 1 ? '84%' : '62%',
+                backgroundColor: current.accent,
+              }}
+              transition={{ duration: 0.5, ease: EASE_SMOOTH }}
+              className="h-1.5 rounded-full"
+            />
+          </div>
+        </motion.div>
+
+        <span className="rounded-md bg-sky-100 px-1.5 py-0.5 text-[9px] font-extrabold text-[#0077B6]">
+          {current.tag}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* 2. AUTOMATION: Real Streaming n8n Event Waterfall (top-right above her pointing hand) */
+function AutomationPipelineStage({ lang, reduced }: { lang: Language; reduced: boolean }) {
+  const step = useCycleIndex(3, 2400, reduced);
+  const events = [
+    {
+      id: '#408',
+      src: 'Webhook',
+      dst: lang === 'uk' ? 'Лід у CRM' : 'Лид в CRM',
+      time: '0.4s',
+    },
+    {
+      id: '#409',
+      src: 'Gmail API',
+      dst: lang === 'uk' ? 'Рахунок AI' : 'Счёт AI',
+      time: '0.6s',
+    },
+    {
+      id: '#410',
+      src: 'Telegram',
+      dst: lang === 'uk' ? 'Звіт команді' : 'Отчёт команде',
+      time: '0.3s',
+    },
+  ];
+  const current = events[step];
+
+  return (
+    <div className="absolute top-2.5 right-2.5 w-[35%] rounded-xl border border-sky-200/70 bg-white/88 p-2 shadow-[0_12px_28px_-10px_rgba(11,31,51,0.3)] backdrop-blur-md">
+      <div className="flex items-center justify-between text-[9px] font-extrabold text-slate-500">
+        <span>n8n AI Flow</span>
+        <span className="text-[#D96200] tabular-nums">{current.time}</span>
+      </div>
+
+      {/* Animated sliding event card with locked height so exit transitions never collapse */}
+      <div className="mt-1.5 flex min-h-[38px] items-center overflow-hidden rounded-lg bg-slate-900/95 p-1.5 text-white">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={reduced ? undefined : { opacity: 0, y: 6 }}
+            animate={reduced ? undefined : { opacity: 1, y: 0 }}
+            exit={reduced ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: EASE_SMOOTH }}
+            className="w-full space-y-1"
+          >
+            <div className="flex items-center justify-between text-[9px] sm:text-[9.5px] font-bold">
+              <span className="text-sky-300">{current.src}</span>
+              <span className="text-slate-400">{current.id}</span>
+            </div>
+            <div className="flex items-center justify-between gap-1">
+              <span className="truncate text-[9.5px] sm:text-[10px] font-semibold text-white">
+                {current.dst}
+              </span>
+              <span className="shrink-0 rounded bg-[#F58220] px-1 py-0.5 text-[8px] font-extrabold text-white">
+                OK
+              </span>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+/* 3. AI ENGINEERING: Live Streaming Cursor Code + RAG Similarity Bar (top-left above monitors) */
+function EngineeringCursorStage({ lang, reduced }: { lang: Language; reduced: boolean }) {
+  const step = useCycleIndex(3, 2500, reduced);
+  const snippets = [
+    {
+      cmd: 'rag.search({ topK: 5 })',
+      score: '0.94',
+      label: lang === 'uk' ? 'Векторний індекс' : 'Векторный индекс',
+    },
+    {
+      cmd: 'agent.callTool("sql")',
+      score: '0.97',
+      label: lang === 'uk' ? 'Виклик інструмента' : 'Вызов инструмента',
+    },
+    {
+      cmd: 'eval.run(dataset)',
+      score: '96%',
+      label: lang === 'uk' ? 'Тести якості' : 'Тесты качества',
+    },
+  ];
+  const current = snippets[step];
+
+  return (
+    <div className="absolute top-2.5 left-2.5 w-[44%] rounded-xl border border-sky-400/35 bg-[#071629]/88 p-2 text-white shadow-[0_14px_30px_-10px_rgba(0,0,0,0.65)] backdrop-blur-md">
+      <div className="flex items-center justify-between text-[9px] font-bold text-sky-300">
+        <span>Cursor + RAG</span>
+        <span className="rounded bg-sky-500/20 px-1.5 py-0.5 text-[8.5px] font-extrabold text-sky-200 tabular-nums">
+          {current.score}
+        </span>
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={current.cmd}
+          initial={reduced ? undefined : { opacity: 0, x: -6 }}
+          animate={reduced ? undefined : { opacity: 1, x: 0 }}
+          exit={reduced ? undefined : { opacity: 0, x: 6 }}
+          transition={{ duration: 0.35, ease: EASE_SMOOTH }}
+          className="mt-1.5 space-y-1"
+        >
+          <div className="truncate font-mono text-[9.5px] font-semibold text-amber-300">
+            &gt; {current.cmd}
+          </div>
+          <div className="flex items-center justify-between gap-2 text-[9px] text-slate-300">
+            <span className="truncate">{current.label}</span>
+            <div className="h-1.5 w-14 overflow-hidden rounded-full bg-white/15">
+              <motion.div
+                className="h-full rounded-full bg-[#00AEEF]"
+                initial={false}
+                animate={{ width: step === 0 ? '82%' : step === 1 ? '94%' : '96%' }}
+                transition={{ duration: 0.55, ease: EASE_SMOOTH }}
+              />
+            </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* 4. EXECUTIVE LEADERSHIP: Kinetic 3-Phase Roadmap + Ascending 3D Pillars (strictly on dark right wall) */
+function LeadershipStrategyStage({ lang, reduced }: { lang: Language; reduced: boolean }) {
+  const step = useCycleIndex(3, 2700, reduced);
+  const phases = [
+    {
+      label: lang === 'uk' ? 'Аудит' : 'Аудит',
+      roi: '+140%',
+      bars: [42, 34, 28],
+    },
+    {
+      label: lang === 'uk' ? 'Пілот' : 'Пилот',
+      roi: '+225%',
+      bars: [54, 72, 58],
+    },
+    {
+      label: lang === 'uk' ? 'Масштаб' : 'Масштаб',
+      roi: '+310%',
+      bars: [60, 82, 100],
+    },
+  ];
+  const current = phases[step];
+
+  return (
+    <div className="absolute top-2.5 right-2.5 bottom-2.5 flex w-[38%] sm:w-[32.5%] flex-col justify-between rounded-xl border border-sky-300/40 bg-[#072442]/86 p-2 text-white shadow-[0_14px_30px_-10px_rgba(7,36,66,0.7)] backdrop-blur-md">
+      {/* Phase stepper with shared layout indicator */}
+      <div>
+        <div className="flex items-baseline justify-between">
+          <span className="text-[9px] font-bold tracking-wide text-sky-200">ROI</span>
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={current.roi}
+              initial={reduced ? undefined : { opacity: 0, y: -4 }}
+              animate={reduced ? undefined : { opacity: 1, y: 0 }}
+              exit={reduced ? undefined : { opacity: 0, y: 4 }}
+              transition={{ duration: 0.2 }}
+              className="font-display text-xs sm:text-sm font-extrabold text-[#FF9B42] tabular-nums"
+            >
+              {current.roi}
+            </motion.span>
+          </AnimatePresence>
+        </div>
+
+        <div className="mt-1.5 grid grid-cols-3 gap-0.5 rounded-lg bg-white/10 p-0.5 text-center text-[6.8px] sm:text-[7.5px] font-bold">
+          {phases.map((p, i) => {
+            const active = i === step;
+            return (
+              <div key={p.label} className="relative py-1 whitespace-nowrap">
+                {active && (
+                  <motion.div
+                    layoutId="leadership-phase-tab"
+                    className="absolute inset-0 rounded-md bg-[#00AEEF]"
+                    transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                  />
+                )}
+                <span className={`relative z-10 ${active ? 'text-white' : 'text-sky-100/75'}`}>
+                  {p.label}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Ascending 30d / 60d / 90d strategy pillars */}
+      <div className="grid grid-cols-3 items-end gap-1.5 pt-2">
+        {['30d', '60d', '90d'].map((horizon, i) => (
+          <div key={horizon} className="flex flex-col items-center gap-1">
+            <div className="flex h-16 w-full items-end justify-center">
+              <motion.div
+                className="w-full rounded-t-md"
+                style={{
+                  background:
+                    i === 2
+                      ? 'linear-gradient(180deg, #FF9B42 0%, #D96200 100%)'
+                      : i === 1
+                      ? 'linear-gradient(180deg, #38BDF8 0%, #0082C2 100%)'
+                      : 'linear-gradient(180deg, #9BE4FF 0%, #00AEEF 100%)',
+                }}
+                initial={false}
+                animate={{ height: `${current.bars[i]}%` }}
+                transition={{ duration: 0.6, ease: EASE_SMOOTH }}
+              />
+            </div>
+            <span className="text-[8px] font-bold text-sky-100/80">{horizon}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }

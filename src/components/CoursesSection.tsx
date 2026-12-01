@@ -1,8 +1,9 @@
-import { ArrowUpRight, BookOpen, Cpu } from 'lucide-react';
+import { ArrowUpRight, BookOpen } from 'lucide-react';
 import { useState } from 'react';
 import { COURSES, UI_COPY, t } from '../data/translations';
 import { Course, CourseCategory, Language } from '../types/i18n';
 import { filterCourses, formatPriceUah } from '../utils/courses';
+import { CourseAnimatedVisual } from './CourseAnimatedVisual';
 
 interface CoursesSectionProps {
   lang: Language;
@@ -18,7 +19,6 @@ export function CoursesSection({
   onEnrollInCourse,
 }: CoursesSectionProps) {
   const [activeCategory, setActiveCategory] = useState<CourseCategory>('all');
-  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   const visibleCourses = filterCourses(COURSES, activeCategory);
 
@@ -80,12 +80,11 @@ export function CoursesSection({
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
             {visibleCourses.map((course) => {
               const isOrange = course.accentColor === 'orange';
-              const hasBrokenImg = brokenImages[course.id];
 
               return (
                 <article
                   key={course.id}
-                  className="volumetric-card-white relative flex flex-col overflow-hidden rounded-3xl"
+                  className="volumetric-card-white group relative flex flex-col overflow-hidden rounded-3xl"
                 >
                   {/* Top Corporate Color Cap */}
                   <div
@@ -94,30 +93,10 @@ export function CoursesSection({
                     }`}
                   />
 
-                  {/* Inset Rounded 3D Render Visual */}
+                  {/* Inset Rounded Animated Visual Scene */}
                   <div className="p-5 pb-0 sm:p-6 sm:pb-0">
-                    <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-sky-100 bg-sky-50/40">
-                      {!hasBrokenImg ? (
-                        <img
-                          src={course.imageSrc}
-                          alt={t(course.imageAlt, lang)}
-                          referrerPolicy="no-referrer"
-                          onError={() =>
-                            setBrokenImages((prev) => ({
-                              ...prev,
-                              [course.id]: true,
-                            }))
-                          }
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-sky-50 to-orange-50 p-6 text-center">
-                          <Cpu className="h-9 w-9 text-[#00AEEF]" />
-                          <span className="font-display text-base font-bold text-slate-800">
-                            {t(course.title, lang)}
-                          </span>
-                        </div>
-                      )}
+                    <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl border border-sky-100 bg-sky-50/40 transition-transform duration-200 ease-out group-hover:scale-[1.01]">
+                      <CourseAnimatedVisual course={course} lang={lang} />
                     </div>
                   </div>
 

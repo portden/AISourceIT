@@ -306,10 +306,10 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '14 грудня', ru: '14 декабря' },
     priceUah: 11800,
     accentColor: 'sky',
-    imageSrc: '/src/assets/images/track_creative_3d_1795512119111.jpg',
+    imageSrc: '/src/assets/images/course_ua_prompt_team_1796158123411.jpg',
     imageAlt: {
-      uk: '3D-рендер скляних лінз та білої арки для курсу Prompt Engineering та AI-креатив',
-      ru: '3D-рендер стеклянных линз и белой арки для курса Prompt Engineering и AI-креатив',
+      uk: 'Щасливі українські фахівці взаємодіють один з одним та з 3D-голограмою штучного інтелекту',
+      ru: 'Счастливые специалисты взаимодействуют друг с другом и с 3D-голограммой искусственного интеллекта',
     },
     tools: ['ChatGPT', 'Claude', 'Gemini', 'Midjourney', 'Figma AI'],
     outcome: {
@@ -393,10 +393,10 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '18 грудня', ru: '18 декабря' },
     priceUah: 14900,
     accentColor: 'orange',
-    imageSrc: '/src/assets/images/track_automation_3d_1795512119470.jpg',
+    imageSrc: '/src/assets/images/course_ua_automation_team_1796158123367.jpg',
     imageAlt: {
-      uk: 'Ізометричні 3D-блоки автоматизації робочих процесів у білому, блакитному та помаранчевому кольорах',
-      ru: 'Изометрические 3D-блоки автоматизации рабочих процессов в белом, голубом и оранжевом цветах',
+      uk: 'Команда щасливих фахівців у сучасному офісі поєднує вузли AI-автоматизації у повітрі',
+      ru: 'Команда счастливых специалистов в современном офисе объединяет узлы AI-автоматизации в воздухе',
     },
     tools: ['n8n', 'Make', 'OpenAI API', 'Telegram Bots', 'Google Sheets'],
     outcome: {
@@ -480,10 +480,10 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '21 грудня', ru: '21 декабря' },
     priceUah: 18500,
     accentColor: 'sky',
-    imageSrc: '/src/assets/images/track_dev_3d_1795512119397.jpg',
+    imageSrc: '/src/assets/images/course_ua_dev_team_1796158123895.jpg',
     imageAlt: {
-      uk: 'Ізометричний 3D-рендер процесорного ядра AI-розробки у білому, блакитному та помаранчевому кольорах',
-      ru: 'Изометрический 3D-рендер процессорного ядра AI-разработки в белом, голубом и оранжевом цветах',
+      uk: 'Двоє усміхнених розробників працюють із 3D-нейромережею та ядром AI-агента',
+      ru: 'Двое улыбающихся разработчиков работают с 3D-нейросетью и ядром AI-агента',
     },
     tools: ['Cursor', 'Gemini API', 'TypeScript / Python', 'pgvector', 'LangGraph'],
     outcome: {
@@ -567,10 +567,10 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '22 грудня', ru: '22 декабря' },
     priceUah: 16200,
     accentColor: 'orange',
-    imageSrc: '/src/assets/images/hero_ai_sculpture_1795512118388.jpg',
+    imageSrc: '/src/assets/images/course_ua_leadership_team_1796158125047.jpg',
     imageAlt: {
-      uk: 'Скульптурна 3D-композиція архітектури AI-рішень для курсу AI для керівників',
-      ru: 'Скульптурная 3D-композиция архитектуры AI-решений для курса AI для руководителей',
+      uk: 'Троє щасливих керівників обговорюють 3D-графік зростання та щит безпеки AI-рішень',
+      ru: 'Трое счастливых руководителей обсуждают 3D-график роста и щит безопасности AI-решений',
     },
     tools: ['Enterprise GPT / Claude', 'NotebookLM', 'Copilot', 'ROI Framework'],
     outcome: {

@@ -564,7 +564,7 @@ export const COURSES: Course[] = [
     duration: { uk: '5 тижнів', ru: '5 недель' },
     lessonsCount: { uk: '10 занять', ru: '10 занятий' },
     level: { uk: 'Для CEO, COO та тімлідів', ru: 'Для CEO, COO и тимлидов' },
-    nextCohort: { uk: '11 січня', ru: '11 января' },
+    nextCohort: { uk: '22 грудня', ru: '22 декабря' },
     priceUah: 16200,
     accentColor: 'orange',
     imageSrc: '/src/assets/images/hero_ai_sculpture_1795512118388.jpg',

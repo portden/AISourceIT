@@ -11,7 +11,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
+      # Use npm install instead of npm ci (repo has bun.lock, no package-lock.json)
+      - run: npm install
       - run: npm run build
       - name: Upload dist via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

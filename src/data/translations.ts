@@ -306,10 +306,10 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '14 грудня', ru: '14 декабря' },
     priceUah: 11800,
     accentColor: 'sky',
-    imageSrc: '/src/assets/images/course_ua_prompt_team_1796158123411.jpg',
+    imageSrc: '/src/assets/images/course_work_prompt_studio_1796161136309.jpg',
     imageAlt: {
-      uk: 'Щасливі українські фахівці взаємодіють один з одним та з 3D-голограмою штучного інтелекту',
-      ru: 'Счастливые специалисты взаимодействуют друг с другом и с 3D-голограммой искусственного интеллекта',
+      uk: 'Дизайнерка зі стилусом і стратег працюють у студії над прототипом та AI-промптами на моніторі',
+      ru: 'Дизайнер со стилусом и стратег работают в студии над прототипом и AI-промптами на мониторе',
     },
     tools: ['ChatGPT', 'Claude', 'Gemini', 'Midjourney', 'Figma AI'],
     outcome: {
@@ -393,10 +393,10 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '18 грудня', ru: '18 декабря' },
     priceUah: 14900,
     accentColor: 'orange',
-    imageSrc: '/src/assets/images/course_ua_automation_team_1796158123367.jpg',
+    imageSrc: '/src/assets/images/course_work_automation_glass_1796161135946.jpg',
     imageAlt: {
-      uk: 'Команда щасливих фахівців у сучасному офісі поєднує вузли AI-автоматизації у повітрі',
-      ru: 'Команда счастливых специалистов в современном офисе объединяет узлы AI-автоматизации в воздухе',
+      uk: 'Спеціалісти проєктують схему AI-автоматизації бізнес-процесів на скляній стіні офісу',
+      ru: 'Специалисты проектируют схему AI-автоматизации бизнес-процессов на стеклянной стене офиса',
     },
     tools: ['n8n', 'Make', 'OpenAI API', 'Telegram Bots', 'Google Sheets'],
     outcome: {
@@ -480,10 +480,10 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '21 грудня', ru: '21 декабря' },
     priceUah: 18500,
     accentColor: 'sky',
-    imageSrc: '/src/assets/images/course_ua_dev_team_1796158123895.jpg',
+    imageSrc: '/src/assets/images/course_work_dev_night_1796161137051.jpg',
     imageAlt: {
-      uk: 'Двоє усміхнених розробників працюють із 3D-нейромережею та ядром AI-агента',
-      ru: 'Двое улыбающихся разработчиков работают с 3D-нейросетью и ядром AI-агента',
+      uk: 'Двоє інженерів зосереджено працюють за двома моніторами з кодом, RAG та векторним пошуком',
+      ru: 'Двое инженеров сосредоточенно работают за двумя мониторами с кодом, RAG и векторным поиском',
     },
     tools: ['Cursor', 'Gemini API', 'TypeScript / Python', 'pgvector', 'LangGraph'],
     outcome: {
@@ -567,10 +567,10 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '22 грудня', ru: '22 декабря' },
     priceUah: 16200,
     accentColor: 'orange',
-    imageSrc: '/src/assets/images/course_ua_leadership_team_1796158125047.jpg',
+    imageSrc: '/src/assets/images/course_work_leadership_lounge_1796161137746.jpg',
     imageAlt: {
-      uk: 'Троє щасливих керівників обговорюють 3D-графік зростання та щит безпеки AI-рішень',
-      ru: 'Трое счастливых руководителей обсуждают 3D-график роста и щит безопасности AI-решений',
+      uk: 'Керівники аналізують стратегію впровадження AI, ROI-прогноз та безпеку даних у переговорній із видом на місто',
+      ru: 'Руководители анализируют стратегию внедрения AI, ROI-прогноз и безопасность данных в переговорной с видом на город',
     },
     tools: ['Enterprise GPT / Claude', 'NotebookLM', 'Copilot', 'ROI Framework'],
     outcome: {

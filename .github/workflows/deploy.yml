@@ -11,8 +11,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Use npm install instead of npm ci (repo has bun.lock, no package-lock.json)
-      - run: npm install
+      # Use --legacy-peer-deps due to vite@8.4 optional esbuild peer dependency range vs package.json
+      - run: npm install --legacy-peer-deps
       - run: npm run build
       - name: Upload dist via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

@@ -65,7 +65,7 @@ export function EnrollmentSection({
   return (
     <section
       id="enroll"
-      className="bg-atmospheric scroll-mt-20 py-20 sm:py-24"
+      className="bg-atmospheric below-fold-section scroll-mt-20 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="volumetric-card-sky rounded-3xl p-6 text-white sm:p-10 lg:p-12">

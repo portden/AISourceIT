@@ -46,7 +46,7 @@ export function SceneAtmosphereCanvas({
       warm: i % 3 === 0,
     }));
 
-    let isVisible = true;
+    let isVisible = false;
     let disposed = false;
     let rafId = 0;
     const startTime = performance.now();
@@ -68,7 +68,17 @@ export function SceneAtmosphereCanvas({
 
     const io = new IntersectionObserver(
       (entries) => {
-        isVisible = entries[0]?.isIntersecting ?? true;
+        const nextVisible = entries[0]?.isIntersecting ?? false;
+        if (nextVisible && !isVisible && !disposed) {
+          isVisible = true;
+          rafId = requestAnimationFrame(draw);
+        } else {
+          isVisible = nextVisible;
+          if (!nextVisible && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        }
       },
       { threshold: 0.05 }
     );
@@ -178,10 +188,14 @@ export function SceneAtmosphereCanvas({
         }
         ctx.restore();
       }
-      rafId = requestAnimationFrame(draw);
+      if (isVisible && !disposed) {
+        rafId = requestAnimationFrame(draw);
+      } else {
+        rafId = 0;
+      }
     };
 
-    rafId = requestAnimationFrame(draw);
+    // Wait for IntersectionObserver before starting 60fps loop
 
     return () => {
       disposed = true;

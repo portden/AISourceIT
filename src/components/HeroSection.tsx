@@ -1,7 +1,10 @@
 import { ArrowDownRight, ArrowRight, Globe } from 'lucide-react';
+import { Suspense, lazy, useState } from 'react';
+import heroSculptureSrc from '../assets/images/hero_sculpture.webp';
 import { UI_COPY, t } from '../data/translations';
 import { Language } from '../types/i18n';
-import { HeroScene3D } from './HeroScene3D';
+
+const HeroScene3D = lazy(() => import('./HeroScene3D'));
 
 interface HeroSectionProps {
   lang: Language;
@@ -14,9 +17,17 @@ export function HeroSection({
   onChangeLang,
   onPickProgramClick,
 }: HeroSectionProps) {
+  const [shouldLoad3D, setShouldLoad3D] = useState(false);
+  const [is3DReady, setIs3DReady] = useState(false);
   const titleText = t(UI_COPY.hero.title, lang);
   const highlightToken = lang === 'uk' ? 'з AI' : 'по AI';
   const parts = titleText.split(highlightToken);
+
+  const activate3D = () => {
+    if (!shouldLoad3D) {
+      setShouldLoad3D(true);
+    }
+  };
 
   return (
     <section
@@ -116,8 +127,38 @@ export function HeroSection({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="volumetric-card-sky relative h-[320px] w-full overflow-hidden rounded-[28px] sm:h-[380px] lg:h-[420px]">
-              <HeroScene3D ariaLabel={t(UI_COPY.hero.imageAlt, lang)} />
+            <div
+              onPointerEnter={activate3D}
+              onPointerDown={activate3D}
+              onTouchStart={activate3D}
+              className="volumetric-card-sky relative h-[320px] w-full overflow-hidden rounded-[28px] sm:h-[380px] lg:h-[420px]"
+            >
+              <img
+                src={heroSculptureSrc}
+                alt={t(UI_COPY.hero.imageAlt, lang)}
+                width={680}
+                height={524}
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+                className={`hero-sculpture-float pointer-events-none h-full w-full object-contain object-center select-none transition-opacity duration-300 ${
+                  is3DReady ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+              {shouldLoad3D && (
+                <Suspense fallback={null}>
+                  <div
+                    className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${
+                      is3DReady ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  >
+                    <HeroScene3D
+                      ariaLabel={t(UI_COPY.hero.imageAlt, lang)}
+                      onReady={() => setIs3DReady(true)}
+                    />
+                  </div>
+                </Suspense>
+              )}
             </div>
           </div>
         </div>

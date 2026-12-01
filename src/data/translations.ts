@@ -8,7 +8,7 @@ import {
   TestimonialItem,
 } from '../types/i18n';
 
-export const HERO_IMAGE_SRC = '/src/assets/images/hero_ai_sculpture_1795512118388.jpg';
+export const HERO_IMAGE_SRC = '/src/assets/images/hero_sculpture.webp';
 
 export const UI_COPY = {
   metaTitle: {
@@ -306,7 +306,7 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '14 грудня', ru: '14 декабря' },
     priceUah: 11800,
     accentColor: 'sky',
-    imageSrc: '/src/assets/images/course_work_prompt_studio_1796161136309.jpg',
+    imageSrc: '/src/assets/images/course_work_prompt_studio_1796161136309.webp',
     imageAlt: {
       uk: 'Дизайнерка зі стилусом і стратег працюють у студії над прототипом та AI-промптами на моніторі',
       ru: 'Дизайнер со стилусом и стратег работают в студии над прототипом и AI-промптами на мониторе',
@@ -393,7 +393,7 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '18 грудня', ru: '18 декабря' },
     priceUah: 14900,
     accentColor: 'orange',
-    imageSrc: '/src/assets/images/course_work_automation_glass_1796161135946.jpg',
+    imageSrc: '/src/assets/images/course_work_automation_glass_1796161135946.webp',
     imageAlt: {
       uk: 'Спеціалісти проєктують схему AI-автоматизації бізнес-процесів на скляній стіні офісу',
       ru: 'Специалисты проектируют схему AI-автоматизации бизнес-процессов на стеклянной стене офиса',
@@ -480,7 +480,7 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '21 грудня', ru: '21 декабря' },
     priceUah: 18500,
     accentColor: 'sky',
-    imageSrc: '/src/assets/images/course_work_dev_night_1796161137051.jpg',
+    imageSrc: '/src/assets/images/course_work_dev_night_1796161137051.webp',
     imageAlt: {
       uk: 'Двоє інженерів зосереджено працюють за двома моніторами з кодом, RAG та векторним пошуком',
       ru: 'Двое инженеров сосредоточенно работают за двумя мониторами с кодом, RAG и векторным поиском',
@@ -567,7 +567,7 @@ export const COURSES: Course[] = [
     nextCohort: { uk: '22 грудня', ru: '22 декабря' },
     priceUah: 16200,
     accentColor: 'orange',
-    imageSrc: '/src/assets/images/course_work_leadership_lounge_1796161137746.jpg',
+    imageSrc: '/src/assets/images/course_work_leadership_lounge_1796161137746.webp',
     imageAlt: {
       uk: 'Керівники аналізують стратегію впровадження AI, ROI-прогноз та безпеку даних у переговорній із видом на місто',
       ru: 'Руководители анализируют стратегию внедрения AI, ROI-прогноз и безопасность данных в переговорной с видом на город',

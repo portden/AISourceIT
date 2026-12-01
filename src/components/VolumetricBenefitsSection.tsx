@@ -10,7 +10,7 @@ export function VolumetricBenefitsSection({ lang }: VolumetricBenefitsSectionPro
   return (
     <section
       id="methodology"
-      className="bg-blue-volumetric-band scroll-mt-20 py-20 sm:py-24"
+      className="bg-blue-volumetric-band below-fold-section scroll-mt-20 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl text-white">

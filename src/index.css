@@ -141,6 +141,25 @@
   will-change: transform;
 }
 
+.hero-sculpture-float {
+  animation: heroFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.01);
+  }
+}
+
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -148,8 +167,10 @@
   .btn-3d-orange,
   .btn-3d-sky,
   .btn-3d-white,
-  .tilt-card-inner {
+  .tilt-card-inner,
+  .hero-sculpture-float {
     transition: none;
+    animation: none;
     transform: none !important;
   }
 }

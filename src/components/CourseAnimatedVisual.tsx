@@ -21,7 +21,8 @@ export function CourseAnimatedVisual({ course, lang }: CourseAnimatedVisualProps
   const prefersReduced = useReducedMotion() ?? false;
   const stageRef = useRef<HTMLDivElement | null>(null);
   const isHoveredRef = useRef(false);
-  const isVisibleRef = useRef(true);
+  const isVisibleRef = useRef(false);
+  const [isVisible, setIsVisible] = useState(false);
 
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
@@ -33,7 +34,9 @@ export function CourseAnimatedVisual({ course, lang }: CourseAnimatedVisualProps
     if (!el || prefersReduced) return;
     const io = new IntersectionObserver(
       (entries) => {
-        isVisibleRef.current = entries[0]?.isIntersecting ?? true;
+        const nextVisible = entries[0]?.isIntersecting ?? false;
+        isVisibleRef.current = nextVisible;
+        setIsVisible(nextVisible);
       },
       { threshold: 0.05 }
     );
@@ -98,12 +101,17 @@ export function CourseAnimatedVisual({ course, lang }: CourseAnimatedVisualProps
         >
           <img
             src={course.imageSrc}
+            srcSet={`${course.imageSrc.replace('.webp', '_640.webp')} 640w, ${course.imageSrc} 960w`}
+            sizes="(max-width: 767px) 92vw, 520px"
+            width={960}
+            height={536}
             alt={course.imageAlt[lang]}
             loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="h-full w-full object-cover object-center"
           />
-          <SurfaceHighlightOverlay courseId={course.id} reduced={prefersReduced} />
+          <SurfaceHighlightOverlay courseId={course.id} reduced={prefersReduced || !isVisible} />
         </div>
 
         {/* Depth Plane 1: 60fps Volumetric Canvas atmosphere (sunbeams, glass sweep, lamp aura, daylight) */}
@@ -119,7 +127,7 @@ export function CourseAnimatedVisual({ course, lang }: CourseAnimatedVisualProps
           className="pointer-events-none absolute inset-0 h-full w-full"
           style={{ transform: 'translateZ(36px)' }}
         >
-          <KineticStageDeck courseId={course.id} lang={lang} reduced={prefersReduced} />
+          <KineticStageDeck courseId={course.id} lang={lang} reduced={prefersReduced || !isVisible} />
         </div>
       </motion.div>
     </div>

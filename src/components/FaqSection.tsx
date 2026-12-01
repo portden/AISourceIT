@@ -17,7 +17,7 @@ export function FaqSection({ lang }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="bg-atmospheric scroll-mt-20 border-t border-sky-100 py-20 sm:py-24"
+      className="bg-atmospheric below-fold-section scroll-mt-20 border-t border-sky-100 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[960px] px-4 sm:px-6 lg:px-8">
         <div className="text-center">

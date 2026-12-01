@@ -9,7 +9,7 @@ export function OutcomesSection({ lang }: OutcomesSectionProps) {
   return (
     <section
       id="outcomes"
-      className="bg-white scroll-mt-20 border-t border-sky-100 py-20 sm:py-24"
+      className="bg-white below-fold-section scroll-mt-20 border-t border-sky-100 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">

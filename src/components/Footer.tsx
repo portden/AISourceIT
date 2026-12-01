@@ -9,7 +9,7 @@ interface FooterProps {
 
 export function Footer({ lang, onChangeLang }: FooterProps) {
   return (
-    <footer className="border-t border-sky-100 bg-white py-12">
+    <footer className="below-fold-section border-t border-sky-100 bg-white py-12">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">

@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 interface HeroScene3DProps {
   ariaLabel: string;
+  onReady?: () => void;
 }
 
 const _pointerTarget = { x: 0, y: 0 };
@@ -73,7 +74,7 @@ function createChamferedSlabShape(w: number, h: number, c: number): THREE.Shape 
   return shape;
 }
 
-export function HeroScene3D({ ariaLabel }: HeroScene3DProps) {
+export default function HeroScene3D({ ariaLabel, onReady }: HeroScene3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -471,8 +472,28 @@ export function HeroScene3D({ ariaLabel }: HeroScene3DProps) {
 
     let frameId = 0;
     let disposed = false;
+    let isVisible = true;
     const startTimeMs = performance.now();
     let lastTimeMs = startTimeMs;
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = entries[0]?.isIntersecting ?? true;
+        if (nextVisible && !isVisible && !disposed && (!prefersReducedMotion || isDragging)) {
+          isVisible = true;
+          lastTimeMs = performance.now();
+          if (isSoftwareGl) {
+            afterDraw(tick);
+          } else {
+            frameId = requestAnimationFrame(tick);
+          }
+        } else {
+          isVisible = nextVisible;
+        }
+      },
+      { threshold: 0.05 }
+    );
+    visibilityObserver.observe(container);
 
     function afterDraw(cb: () => void) {
       if (disposed) return;
@@ -496,7 +517,7 @@ export function HeroScene3D({ ariaLabel }: HeroScene3DProps) {
     }
 
     function tick() {
-      if (disposed) return;
+      if (disposed || !isVisible) return;
       const nowMs = performance.now();
       const delta = Math.min((nowMs - lastTimeMs) / 1000, 0.1);
       lastTimeMs = nowMs;
@@ -549,6 +570,7 @@ export function HeroScene3D({ ariaLabel }: HeroScene3DProps) {
     }
 
     renderer.render(scene, camera);
+    onReady?.();
     if (!prefersReducedMotion) {
       if (isSoftwareGl) {
         afterDraw(tick);
@@ -561,6 +583,7 @@ export function HeroScene3D({ ariaLabel }: HeroScene3DProps) {
       disposed = true;
       cancelAnimationFrame(frameId);
       clearTimeout(frameId);
+      visibilityObserver.disconnect();
       resizeObserver.disconnect();
       domEl.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);

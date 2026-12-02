@@ -43,45 +43,48 @@ export function buildStructuredDataGraph(lang: Language, origin = PRODUCTION_ORI
   const websiteId = `${origin}/#website`;
   const webpageId = `${pageUrl}#webpage`;
 
-  const courseEntries = COURSES.map((course, idx) => ({
-    '@type': 'ListItem',
-    position: idx + 1,
-    item: {
-      '@type': 'Course',
-      '@id': `${origin}/#course-${course.id}`,
-      name: t(course.title, lang),
-      description: `${t(course.subtitle, lang)} ${t(course.outcome, lang)}`,
-      url: `${pageUrl}#programs`,
-      courseCode: course.id.toUpperCase(),
-      inLanguage: ['uk', 'ru'],
-      availableLanguage: ['uk', 'ru'],
-      educationalLevel: t(course.level, lang),
-      teaches: course.tools.join(', '),
-      provider: { '@id': orgId },
-      offers: {
-        '@type': 'Offer',
-        category: 'Paid',
-        priceCurrency: 'UAH',
-        price: course.priceUah,
-        availability: 'https://schema.org/InStock',
-        url: `${pageUrl}#enroll`,
-      },
-      hasCourseInstance: {
-        '@type': 'CourseInstance',
-        courseMode: 'Online',
-        courseWorkload: idx === 0 ? 'PT24H' : idx === 1 ? 'PT32H' : idx === 2 ? 'PT40H' : 'PT20H',
-        inLanguage: lang === 'ru' ? 'ru-UA' : 'uk-UA',
-        location: {
-          '@type': 'VirtualLocation',
-          url: pageUrl,
+  const courseEntries = COURSES.map((course, idx) => {
+    const courseUrl = `${pageUrl}#course-${course.id}`;
+    return {
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'Course',
+        '@id': courseUrl,
+        name: t(course.title, lang),
+        description: `${t(course.subtitle, lang)} ${t(course.outcome, lang)}`,
+        url: courseUrl,
+        courseCode: course.id.toUpperCase(),
+        inLanguage: ['uk', 'ru'],
+        availableLanguage: ['uk', 'ru'],
+        educationalLevel: t(course.level, lang),
+        teaches: course.tools.join(', '),
+        provider: { '@id': orgId },
+        offers: {
+          '@type': 'Offer',
+          category: 'Paid',
+          priceCurrency: 'UAH',
+          price: course.priceUah,
+          availability: 'https://schema.org/InStock',
+          url: courseUrl,
         },
-        instructor: {
-          '@type': 'Organization',
-          name: 'SOURCE iT',
+        hasCourseInstance: {
+          '@type': 'CourseInstance',
+          courseMode: 'Online',
+          courseWorkload: idx === 0 ? 'PT24H' : idx === 1 ? 'PT32H' : idx === 2 ? 'PT40H' : 'PT20H',
+          inLanguage: lang === 'ru' ? 'ru-UA' : 'uk-UA',
+          location: {
+            '@type': 'VirtualLocation',
+            url: pageUrl,
+          },
+          instructor: {
+            '@type': 'Organization',
+            name: 'SOURCE iT',
+          },
         },
       },
-    },
-  }));
+    };
+  });
 
   const faqEntries = FAQ_ITEMS.map((item) => ({
     '@type': 'Question',

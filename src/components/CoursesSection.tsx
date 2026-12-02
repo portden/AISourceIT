@@ -84,7 +84,8 @@ export function CoursesSection({
               return (
                 <article
                   key={course.id}
-                  className="volumetric-card-white group relative flex flex-col overflow-hidden rounded-3xl"
+                  id={`course-${course.id}`}
+                  className="volumetric-card-white group relative flex scroll-mt-24 flex-col overflow-hidden rounded-3xl"
                 >
                   {/* Top Corporate Color Cap */}
                   <div

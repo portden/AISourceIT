@@ -25,23 +25,26 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           REMOTE_DIR: /sourceit.com.ua/ai
         run: |
+          CLEAN_SERVER=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]')
+          case "$CLEAN_SERVER" in
+            ftp://*|ftps://*) TARGET_URL="$CLEAN_SERVER" ;;
+            *) TARGET_URL="ftp://${CLEAN_SERVER}" ;;
+          esac
+
           run_lftp() {
             local ssl_allow="$1"
-            lftp --env-password -e "
-              set cmd:fail-exit yes;
-              set net:max-retries 6;
-              set net:reconnect-interval-base 5;
-              set net:reconnect-interval-multiplier 1;
-              set net:timeout 45;
-              set ftp:passive-mode yes;
-              set ftp:ssl-allow ${ssl_allow};
-              set ssl:verify-certificate no;
-              set xfer:clobber yes;
-              open -u \"${FTP_USERNAME}\" \"${FTP_SERVER}\";
-              mkdir -p -f \"${REMOTE_DIR}\";
-              mirror -R --delete --verbose --no-perms --parallel=1 ./dist/ \"${REMOTE_DIR}/\";
-              bye;
-            "
+            cat > ~/.lftprc <<EOF
+          set cmd:fail-exit yes
+          set net:max-retries 6
+          set net:reconnect-interval-base 5
+          set net:reconnect-interval-multiplier 1
+          set net:timeout 45
+          set ftp:passive-mode yes
+          set ftp:ssl-allow ${ssl_allow}
+          set ssl:verify-certificate no
+          set xfer:clobber yes
+          EOF
+            lftp --env-password -u "${FTP_USERNAME}" "${TARGET_URL}" -e "mkdir -p -f '${REMOTE_DIR}'; mirror -R --delete --verbose --no-perms --parallel=1 ./dist/ '${REMOTE_DIR}/'; bye;"
           }
 
           if ! run_lftp yes; then

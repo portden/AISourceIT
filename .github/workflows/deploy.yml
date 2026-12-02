@@ -14,46 +14,38 @@ jobs:
       # Use --legacy-peer-deps due to vite@8.4 optional esbuild peer dependency range vs package.json
       - run: npm install --legacy-peer-deps
       - run: npm run build
-      - name: Upload dist via FTP (attempt 1)
-        id: ftp_deploy_1
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/
-          server-dir: /sourceit.com.ua/ai/
-          timeout: 120000
 
-      - name: Wait before FTP retry 2
-        if: steps.ftp_deploy_1.outcome == 'failure'
-        run: sleep 8
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
-      - name: Upload dist via FTP (attempt 2)
-        id: ftp_deploy_2
-        if: steps.ftp_deploy_1.outcome == 'failure'
-        continue-on-error: true
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/
-          server-dir: /sourceit.com.ua/ai/
-          timeout: 120000
+      - name: Upload dist via lftp
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          REMOTE_DIR: /sourceit.com.ua/ai
+        run: |
+          run_lftp() {
+            local ssl_allow="$1"
+            lftp --env-password -e "
+              set cmd:fail-exit yes;
+              set net:max-retries 6;
+              set net:reconnect-interval-base 5;
+              set net:reconnect-interval-multiplier 1;
+              set net:timeout 45;
+              set ftp:passive-mode yes;
+              set ftp:ssl-allow ${ssl_allow};
+              set ssl:verify-certificate no;
+              set xfer:clobber yes;
+              open -u \"${FTP_USERNAME}\" \"${FTP_SERVER}\";
+              mkdir -p -f \"${REMOTE_DIR}\";
+              mirror -R --delete --verbose --no-perms --parallel=1 ./dist/ \"${REMOTE_DIR}/\";
+              bye;
+            "
+          }
 
-      - name: Wait before FTP retry 3
-        if: steps.ftp_deploy_1.outcome == 'failure' && steps.ftp_deploy_2.outcome == 'failure'
-        run: sleep 15
-
-      - name: Upload dist via FTP (attempt 3)
-        if: steps.ftp_deploy_1.outcome == 'failure' && steps.ftp_deploy_2.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/
-          server-dir: /sourceit.com.ua/ai/
-          timeout: 120000
+          if ! run_lftp yes; then
+            echo "FTPS failed or dropped connection, retrying over plain FTP after cooldown..."
+            sleep 5
+            run_lftp no
+          fi

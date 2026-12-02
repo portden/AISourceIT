@@ -48,6 +48,18 @@ export default defineConfig(() => {
             if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
               return 'vendor-react';
             }
+            if (
+              id.includes('VolumetricBenefitsSection') ||
+              id.includes('ImpactSimulatorSection') ||
+              id.includes('OutcomesSection') ||
+              id.includes('FaqSection') ||
+              id.includes('EnrollmentSection') ||
+              id.includes('SyllabusModal') ||
+              id.includes('TiltCard') ||
+              id.includes('components/Footer')
+            ) {
+              return 'below-fold';
+            }
           },
         },
       },

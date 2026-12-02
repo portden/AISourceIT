@@ -100,30 +100,38 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
               {t(UI_COPY.footer.languageTitle, lang)}
             </h3>
             <div className="mt-3 inline-flex rounded-xl border border-sky-200 bg-sky-50/60 p-1">
-              <button
-                type="button"
-                onClick={() => onChangeLang('uk')}
-                aria-pressed={lang === 'uk'}
-                className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold cursor-pointer ${
+              <a
+                href="/"
+                hrefLang="uk-UA"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onChangeLang('uk');
+                }}
+                aria-current={lang === 'uk' ? 'page' : undefined}
+                className={`inline-flex min-h-[36px] items-center rounded-lg px-3 text-xs font-semibold cursor-pointer ${
                   lang === 'uk'
                     ? 'bg-sky-600 text-white'
                     : 'text-slate-700 hover:text-sky-700'
                 }`}
               >
                 UA
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangeLang('ru')}
-                aria-pressed={lang === 'ru'}
-                className={`min-h-[36px] rounded-lg px-3 text-xs font-semibold cursor-pointer ${
+              </a>
+              <a
+                href="/?lang=ru"
+                hrefLang="ru-UA"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onChangeLang('ru');
+                }}
+                aria-current={lang === 'ru' ? 'page' : undefined}
+                className={`inline-flex min-h-[36px] items-center rounded-lg px-3 text-xs font-semibold cursor-pointer ${
                   lang === 'ru'
                     ? 'bg-sky-600 text-white'
                     : 'text-slate-700 hover:text-sky-700'
                 }`}
               >
                 RU
-              </button>
+              </a>
             </div>
           </div>
         </div>

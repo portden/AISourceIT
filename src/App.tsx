@@ -1,8 +1,9 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
-import { COURSES, UI_COPY, t } from './data/translations';
+import { COURSES } from './data/translations';
 import { Course, Language } from './types/i18n';
+import { getInitialLanguage, syncLanguageUrl, syncSeoHead } from './utils/seo';
 
 const CoursesSection = lazy(() =>
   import('./components/CoursesSection').then((m) => ({ default: m.CoursesSection }))
@@ -36,13 +37,13 @@ const SyllabusModal = lazy(() =>
 );
 
 export default function App() {
-  const [lang, setLang] = useState<Language>('uk');
+  const [lang, setLang] = useState<Language>(getInitialLanguage);
   const [selectedCourseId, setSelectedCourseId] = useState<string>(COURSES[0].id);
   const [syllabusCourse, setSyllabusCourse] = useState<Course | null>(null);
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.title = t(UI_COPY.metaTitle, lang);
+    syncLanguageUrl(lang);
+    syncSeoHead(lang);
   }, [lang]);
 
   const scrollToEnroll = (courseId?: string) => {

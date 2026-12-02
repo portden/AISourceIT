@@ -20,7 +20,7 @@ export function HeroSection({
   const [shouldLoad3D, setShouldLoad3D] = useState(false);
   const [is3DReady, setIs3DReady] = useState(false);
   const titleText = t(UI_COPY.hero.title, lang);
-  const highlightToken = lang === 'uk' ? 'з AI' : 'по AI';
+  const highlightToken = lang === 'uk' ? 'ШІ(AI)' : 'ИИ(AI)';
   const parts = titleText.split(highlightToken);
 
   const activate3D = () => {

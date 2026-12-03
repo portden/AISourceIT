@@ -1,4 +1,4 @@
-import {
+import type {
   BenefitItem,
   Course,
   CourseCategory,
@@ -6,7 +6,7 @@ import {
   Language,
   StudyFormat,
   TestimonialItem,
-} from '../types/i18n';
+} from '../types/i18n.ts';
 
 export const HERO_IMAGE_SRC = '/src/assets/images/hero_sculpture.webp';
 
@@ -227,10 +227,20 @@ export const UI_COPY = {
     form: {
       nameLabel: { uk: "Ваше ім'я", ru: 'Ваше имя' },
       namePlaceholder: { uk: 'Наприклад, Олександр Коваленко', ru: 'Например, Александр Коваленко' },
-      contactLabel: { uk: 'Телефон, Telegram або Email', ru: 'Телефон, Telegram или Email' },
-      contactPlaceholder: {
-        uk: '+380 66 553 22 22 або @username',
-        ru: '+380 66 553 22 22 или @username',
+      emailLabel: { uk: 'Email', ru: 'Email' },
+      emailPlaceholder: {
+        uk: 'name@company.com',
+        ru: 'name@company.com',
+      },
+      phoneLabel: { uk: 'Номер телефону', ru: 'Номер телефона' },
+      phoneCountryLabel: { uk: 'Код країни', ru: 'Код страны' },
+      phoneSearchPlaceholder: {
+        uk: 'Пошук країни або коду (+380, Україна...)',
+        ru: 'Поиск страны или кода (+380, Украина...)',
+      },
+      phoneEmptySearch: {
+        uk: 'Країну не знайдено',
+        ru: 'Страна не найдена',
       },
       courseLabel: { uk: 'Бажаний курс', ru: 'Выбранный курс' },
       formatLabel: { uk: 'Формат навчання', ru: 'Формат обучения' },
@@ -244,12 +254,19 @@ export const UI_COPY = {
         ru: 'Какие задачи хотите автоматизировать или с какого уровня стартуете',
       },
       submitBtn: { uk: 'Надіслати заявку', ru: 'Отправить заявку' },
+      sendingBtn: { uk: 'Надсилаємо заявку...', ru: 'Отправляем заявку...' },
+      submitError: {
+        uk: 'Не вдалося надіслати заявку автоматично. Будь ласка, перевірте дані або напишіть напряму на info@sourceit.com.ua.',
+        ru: 'Не удалось отправить заявку автоматически. Пожалуйста, проверьте данные или напишите напрямую на info@sourceit.com.ua.',
+      },
       successTitle: { uk: 'Заявку успішно прийнято', ru: 'Заявка успешно принята' },
       successText: {
-        uk: 'Дякуємо! Ми зарезервували для вас консультацію та програму курсу. Зв’яжемося за вказаним контактом найближчим часом.',
-        ru: 'Спасибо! Мы зарезервировали для вас консультацию и программу курса. Свяжемся по указанному контакту в ближайшее время.',
+        uk: 'Дякуємо! Ми зарезервували для вас консультацію, надіслали підтвердження на вашу пошту та зв’яжемося за вказаним номером найближчим часом.',
+        ru: 'Спасибо! Мы зарезервировали для вас консультацию, отправили подтверждение на вашу почту и свяжемся по указанному номеру в ближайшее время.',
       },
       summaryName: { uk: 'Учасник:', ru: 'Участник:' },
+      summaryPhone: { uk: 'Телефон:', ru: 'Телефон:' },
+      summaryEmail: { uk: 'Email:', ru: 'Email:' },
       summaryCourse: { uk: 'Програма:', ru: 'Программа:' },
       summaryFormat: { uk: 'Формат:', ru: 'Формат:' },
       anotherRequestBtn: { uk: 'Подати ще одну заявку', ru: 'Отправить ещё одну заявку' },
@@ -259,9 +276,13 @@ export const UI_COPY = {
         uk: "Вкажіть ваше ім'я (щонайменше 2 символи).",
         ru: 'Укажите ваше имя (минимум 2 символа).',
       },
-      contactRequired: {
-        uk: 'Вкажіть коректний номер телефону, Telegram (@нік) або Email.',
-        ru: 'Укажите корректный номер телефона, Telegram (@ник) или Email.',
+      phoneRequired: {
+        uk: 'Вкажіть коректний номер телефону для вибраної країни.',
+        ru: 'Укажите корректный номер телефона для выбранной страны.',
+      },
+      emailRequired: {
+        uk: 'Вкажіть коректну адресу електронної пошти (Email).',
+        ru: 'Укажите корректный адрес электронной почты (Email).',
       },
       courseRequired: {
         uk: 'Оберіть курс зі списку.',
@@ -683,6 +704,7 @@ export const BENEFITS: BenefitItem[] = [
 export const TESTIMONIALS: TestimonialItem[] = [
   {
     id: 't1',
+    avatarSrc: '/src/assets/images/avatar_iryna_melnyk.webp',
     name: { uk: 'Ірина Мельник', ru: 'Ирина Мельник' },
     role: { uk: 'Head of Marketing, SaaS-платформа (Київ)', ru: 'Head of Marketing, SaaS-платформа (Киев)' },
     courseTag: { uk: 'Prompt Engineering та AI-креатив', ru: 'Prompt Engineering и AI-креатив' },
@@ -698,6 +720,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 't2',
+    avatarSrc: '/src/assets/images/avatar_dmytro_savchenko.webp',
     name: { uk: 'Дмитро Савченко', ru: 'Дмитрий Савченко' },
     role: { uk: 'Операційний директор, логістична компанія (Харків)', ru: 'Операционный директор, логистическая компания (Харьков)' },
     courseTag: { uk: 'AI-автоматизація процесів: n8n', ru: 'AI-автоматизация процессов: n8n' },
@@ -713,6 +736,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
   {
     id: 't3',
+    avatarSrc: '/src/assets/images/avatar_maksym_bondarenko.webp',
     name: { uk: 'Максим Бондаренко', ru: 'Максим Бондаренко' },
     role: { uk: 'Full-Stack Developer (Львів)', ru: 'Full-Stack Developer (Львов)' },
     courseTag: { uk: 'AI-розробка: Cursor, RAG та агенти', ru: 'AI-разработка: Cursor, RAG и агенты' },

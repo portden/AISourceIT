@@ -1,11 +1,16 @@
-import {
+import type {
   AutomationLevel,
   Course,
   CourseCategory,
   EnrollmentFormData,
   Language,
-} from '../types/i18n';
-import { UI_COPY } from '../data/translations';
+} from '../types/i18n.ts';
+import { UI_COPY } from '../data/translations.ts';
+import {
+  formatFullPhone,
+  isValidEmail,
+  isValidPhone,
+} from './phoneCountries.ts';
 
 export function filterCourses(
   courses: Course[],
@@ -101,8 +106,12 @@ export function validateEnrollmentForm(
     errors.name = UI_COPY.enrollmentSection.validation.nameRequired[lang];
   }
 
-  if (!data.contact || !isValidContact(data.contact)) {
-    errors.contact = UI_COPY.enrollmentSection.validation.contactRequired[lang];
+  if (!data.phone || !isValidPhone(data.phoneCountryCode, data.phone)) {
+    errors.phone = UI_COPY.enrollmentSection.validation.phoneRequired[lang];
+  }
+
+  if (!data.email || !isValidEmail(data.email)) {
+    errors.email = UI_COPY.enrollmentSection.validation.emailRequired[lang];
   }
 
   if (!data.courseId || data.courseId.trim().length === 0) {
@@ -112,5 +121,58 @@ export function validateEnrollmentForm(
   return {
     valid: Object.keys(errors).length === 0,
     errors,
+  };
+}
+
+export interface EnrollmentEmailPair {
+  adminSubject: string;
+  adminBody: string;
+  clientSubject: string;
+  clientBody: string;
+  formattedPhone: string;
+}
+
+function stripLineBreaks(value: string): string {
+  return value.replace(/[\r\n]+/g, ' ').trim();
+}
+
+export function buildEnrollmentEmails(params: {
+  name: string;
+  email: string;
+  phoneCountryCode?: string;
+  phone: string;
+  courseTitle: string;
+  lang: Language;
+}): EnrollmentEmailPair {
+  const cleanName = stripLineBreaks(params.name);
+  const cleanEmail = stripLineBreaks(params.email);
+  const formattedPhone = params.phoneCountryCode
+    ? formatFullPhone(params.phoneCountryCode, params.phone)
+    : stripLineBreaks(params.phone);
+  const cleanCourse = stripLineBreaks(params.courseTitle);
+
+  const adminSubject =
+    params.lang === 'ru'
+      ? `Заявка на курс "${cleanCourse}" — ${cleanName}`
+      : `Заявка на курс «${cleanCourse}» — ${cleanName}`;
+
+  const adminBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${formattedPhone}\n`;
+
+  const clientSubject =
+    params.lang === 'ru'
+      ? `Вы оставили заявку на курс "${cleanCourse}" — SOURCE iT`
+      : `Ви залишили заявку на курс «${cleanCourse}» — SOURCE iT`;
+
+  const clientBody =
+    params.lang === 'ru'
+      ? `Добрый день, ${cleanName}!\nВы оставили заявку на курс "${cleanCourse}"\nЕсли вы правильно ввели свой номер телефона, то свяжемся с вами очень скоро!\n`
+      : `Добрий день, ${cleanName}!\nВи залишили заявку на курс «${cleanCourse}»\nЯкщо ви правильно ввели свій номер телефону, то зв'яжемося з вами дуже скоро!\n`;
+
+  return {
+    adminSubject,
+    adminBody,
+    clientSubject,
+    clientBody,
+    formattedPhone,
   };
 }

@@ -48,6 +48,7 @@ export interface BenefitItem {
 
 export interface TestimonialItem {
   id: string;
+  avatarSrc: string;
   name: LocalizedText;
   role: LocalizedText;
   courseTag: LocalizedText;
@@ -64,7 +65,9 @@ export interface FaqItem {
 
 export interface EnrollmentFormData {
   name: string;
-  contact: string;
+  phoneCountryCode: string;
+  phone: string;
+  email: string;
   courseId: string;
   format: StudyFormat;
   comment: string;

@@ -156,7 +156,7 @@ export function buildEnrollmentEmails(params: {
       ? `Заявка на курс "${cleanCourse}" — ${cleanName}`
       : `Заявка на курс «${cleanCourse}» — ${cleanName}`;
 
-  const adminBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${formattedPhone}\n`;
+  const adminBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${formattedPhone}\nКурс: ${cleanCourse}\n`;
 
   const clientSubject =
     params.lang === 'ru'

@@ -118,7 +118,7 @@ test('buildEnrollmentEmails formats exact admin and client email templates clean
 
   assert.equal(
     ruEmails.adminBody,
-    'Name: Иван Петров\nEmail: ivan@example.com\nPhone: +380665532222\n'
+    'Name: Иван Петров\nEmail: ivan@example.com\nPhone: +380665532222\nКурс: AI-автоматизация процессов: n8n и No-Code\n'
   );
   assert.equal(
     ruEmails.clientBody,

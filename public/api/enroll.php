@@ -90,10 +90,13 @@ $adminSenderEmail = 'ai@sourceit.com.ua';
 $clientSenderEmail = 'info@sourceit.com.ua';
 
 function build_mail_headers($fromEmail, $replyToEmail) {
-    return implode("\r\n", array(
+    $msgId = '<' . md5(uniqid((string)mt_rand(), true)) . '@ai.sourceit.com.ua>';
+    return implode(PHP_EOL, array(
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: 8bit',
+        'Date: ' . date('r'),
+        'Message-ID: ' . $msgId,
         'From: SOURCE iT AI <' . $fromEmail . '>',
         'Reply-To: ' . $replyToEmail,
         'X-Mailer: PHP/' . phpversion(),
@@ -118,12 +121,12 @@ function send_mail_safe($to, $subject, $body, $fromEmail, $replyToEmail, $fallba
     return false;
 }
 
-// 1) Admin notification email (exact requested template)
+// 1) Admin notification email (exact requested template + Course line)
 $adminSubject = ($lang === 'ru')
     ? 'Заявка на курс "' . $courseTitle . '" — ' . $name
     : 'Заявка на курс «' . $courseTitle . '» — ' . $name;
 
-$adminBody = "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\n";
+$adminBody = "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nКурс: {$courseTitle}\n";
 
 // 2) Client confirmation email (exact requested template)
 $clientSubject = ($lang === 'ru')
@@ -151,4 +154,6 @@ if (!$adminSent || !$clientSent) {
 echo json_encode(array(
     'ok' => true,
     'delivery' => 'php_mail',
+    'adminSent' => $adminSent,
+    'clientSent' => $clientSent,
 ));

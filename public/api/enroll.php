@@ -53,6 +53,34 @@ function utf8_len($value) {
     return strlen($value);
 }
 
+function encode_mime_subject($subject) {
+    $clean = clean_header_value($subject);
+    if ($clean === '') {
+        return '';
+    }
+    if (!preg_match('/[^\x20-\x7E]/', $clean)) {
+        return $clean;
+    }
+    $chars = preg_split('//u', $clean, -1, PREG_SPLIT_NO_EMPTY);
+    if (!is_array($chars)) {
+        return '=?UTF-8?B?' . base64_encode($clean) . '?=';
+    }
+    $chunks = array();
+    $current = '';
+    foreach ($chars as $ch) {
+        if (strlen($current . $ch) > 42) {
+            $chunks[] = '=?UTF-8?B?' . base64_encode($current) . '?=';
+            $current = $ch;
+        } else {
+            $current .= $ch;
+        }
+    }
+    if ($current !== '') {
+        $chunks[] = '=?UTF-8?B?' . base64_encode($current) . '?=';
+    }
+    return implode("\r\n ", $chunks);
+}
+
 $name = clean_body_line(isset($data['name']) ? $data['name'] : '');
 $email = clean_header_value(isset($data['email']) ? $data['email'] : '');
 $phone = clean_body_line(isset($data['phone']) ? $data['phone'] : '');
@@ -90,43 +118,44 @@ $adminSenderEmail = 'ai@sourceit.com.ua';
 $clientSenderEmail = 'info@sourceit.com.ua';
 
 function build_mail_headers($fromEmail, $replyToEmail) {
-    $msgId = '<' . md5(uniqid((string)mt_rand(), true)) . '@ai.sourceit.com.ua>';
-    return implode(PHP_EOL, array(
+    $headers = array(
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: 8bit',
-        'Date: ' . date('r'),
-        'Message-ID: ' . $msgId,
+        'Content-Transfer-Encoding: base64',
         'From: SOURCE iT AI <' . $fromEmail . '>',
-        'Reply-To: ' . $replyToEmail,
-        'X-Mailer: PHP/' . phpversion(),
-    ));
+    );
+    if ($replyToEmail && strtolower($replyToEmail) !== strtolower($fromEmail)) {
+        $headers[] = 'Reply-To: ' . $replyToEmail;
+    }
+    $headers[] = 'X-Mailer: PHP/' . phpversion();
+    return implode("\r\n", $headers);
 }
 
 function send_mail_safe($to, $subject, $body, $fromEmail, $replyToEmail, $fallbackEnvelopeFrom) {
-    $encodedSubj = '=?UTF-8?B?' . base64_encode(clean_header_value($subject)) . '?=';
+    $encodedSubj = encode_mime_subject($subject);
+    $encodedBody = rtrim(chunk_split(base64_encode($body)));
     $headers = build_mail_headers($fromEmail, $replyToEmail);
 
-    if (@mail($to, $encodedSubj, $body, $headers, '-f' . $fromEmail)) {
+    if (@mail($to, $encodedSubj, $encodedBody, $headers)) {
         return true;
     }
-    if (@mail($to, $encodedSubj, $body, $headers)) {
+    if (@mail($to, $encodedSubj, $encodedBody, $headers, '-f' . $fromEmail)) {
         return true;
     }
     if ($fallbackEnvelopeFrom && $fallbackEnvelopeFrom !== $fromEmail) {
-        if (@mail($to, $encodedSubj, $body, $headers, '-f' . $fallbackEnvelopeFrom)) {
+        if (@mail($to, $encodedSubj, $encodedBody, $headers, '-f' . $fallbackEnvelopeFrom)) {
             return true;
         }
     }
     return false;
 }
 
-// 1) Admin notification email (exact requested template + Course line)
+// 1) Admin notification email (exact requested template + Курс line)
 $adminSubject = ($lang === 'ru')
     ? 'Заявка на курс "' . $courseTitle . '" — ' . $name
     : 'Заявка на курс «' . $courseTitle . '» — ' . $name;
 
-$adminBody = "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nКурс: {$courseTitle}\n";
+$adminBody = "Name: {$name}\r\nEmail: {$email}\r\nPhone: {$phone}\r\nКурс: {$courseTitle}\r\n";
 
 // 2) Client confirmation email (exact requested template)
 $clientSubject = ($lang === 'ru')
@@ -134,10 +163,11 @@ $clientSubject = ($lang === 'ru')
     : 'Ви залишили заявку на курс «' . $courseTitle . '» — SOURCE iT';
 
 $clientBody = ($lang === 'ru')
-    ? "Добрый день, {$name}!\nВы оставили заявку на курс \"{$courseTitle}\"\nЕсли вы правильно ввели свой номер телефона, то свяжемся с вами очень скоро!\n"
-    : "Добрий день, {$name}!\nВи залишили заявку на курс «{$courseTitle}»\nЯкщо ви правильно ввели свій номер телефону, то зв'яжемося з вами дуже скоро!\n";
+    ? "Добрый день, {$name}!\r\nВы оставили заявку на курс \"{$courseTitle}\"\r\nЕсли вы правильно ввели свой номер телефона, то свяжемся с вами очень скоро!\r\n"
+    : "Добрий день, {$name}!\r\nВи залишили заявку на курс «{$courseTitle}»\r\nЯкщо ви правильно ввели свій номер телефону, то зв'яжемося з вами дуже скоро!\r\n";
 
 $adminSent = send_mail_safe($adminEmail, $adminSubject, $adminBody, $adminSenderEmail, $email, $clientSenderEmail);
+usleep(200000);
 $clientSent = send_mail_safe($email, $clientSubject, $clientBody, $clientSenderEmail, $adminEmail, null);
 
 if (!$adminSent || !$clientSent) {

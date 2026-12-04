@@ -40,32 +40,41 @@ export function FaqSection({ lang }: FaqSectionProps) {
                 key={item.id}
                 className="volumetric-card-white overflow-hidden rounded-2xl"
               >
-                <button
-                  type="button"
-                  onClick={() => toggleItem(item.id)}
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${item.id}`}
-                  className="flex min-h-[64px] w-full items-center justify-between gap-4 px-6 py-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#00AEEF]"
-                >
-                  <span className="font-display text-base font-extrabold text-slate-950 sm:text-lg">
-                    {t(item.question, lang)}
-                  </span>
-                  <ChevronDown
-                    className={`h-5 w-5 shrink-0 transition-transform duration-150 ${
-                      isOpen ? 'rotate-180 text-[#F58220]' : 'text-[#00AEEF]'
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                {isOpen && (
-                  <div
-                    id={`faq-panel-${item.id}`}
-                    className="border-t border-sky-100 px-6 pb-5 pt-4 text-sm leading-relaxed text-slate-600 sm:text-base"
+                <h3 className="m-0">
+                  <button
+                    type="button"
+                    id={`faq-trigger-${item.id}`}
+                    onClick={() => toggleItem(item.id)}
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${item.id}`}
+                    className="flex min-h-[64px] w-full items-center justify-between gap-4 px-6 py-4 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#00AEEF]"
                   >
-                    {t(item.answer, lang)}
+                    <span className="font-display text-base font-extrabold text-slate-950 sm:text-lg">
+                      {t(item.question, lang)}
+                    </span>
+                    <ChevronDown
+                      className={`h-5 w-5 shrink-0 transition-transform duration-150 ${
+                        isOpen ? 'rotate-180 text-[#F58220]' : 'text-[#00AEEF]'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                </h3>
+
+                <div
+                  id={`faq-panel-${item.id}`}
+                  role="region"
+                  aria-labelledby={`faq-trigger-${item.id}`}
+                  className={`grid transition-[grid-template-rows] duration-200 ease-out ${
+                    isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="border-t border-sky-100 px-6 pb-5 pt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
+                      {t(item.answer, lang)}
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

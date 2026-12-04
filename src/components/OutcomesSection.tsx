@@ -1,5 +1,6 @@
+import { Star } from 'lucide-react';
 import { useState } from 'react';
-import { TESTIMONIALS, UI_COPY, t } from '../data/translations';
+import { COURSES, TESTIMONIALS, UI_COPY, t } from '../data/translations';
 import { Language } from '../types/i18n';
 
 interface OutcomesSectionProps {
@@ -15,6 +16,8 @@ function getInitials(name: string): string {
 
 export function OutcomesSection({ lang }: OutcomesSectionProps) {
   const [failedAvatars, setFailedAvatars] = useState<Record<string, boolean>>({});
+  const pageUrl =
+    lang === 'ru' ? 'https://ai.sourceit.com.ua/?lang=ru' : 'https://ai.sourceit.com.ua/';
 
   return (
     <section
@@ -39,15 +42,72 @@ export function OutcomesSection({ lang }: OutcomesSectionProps) {
             const isOrange = idx === 1;
             const authorName = t(item.name, lang);
             const showFallback = Boolean(failedAvatars[item.id]);
+            const reviewedCourse =
+              COURSES.find((c) => c.id === item.courseId) ?? COURSES[idx] ?? COURSES[0];
+            const reviewedCourseUrl = `${pageUrl}#course-${reviewedCourse.id}`;
 
             return (
               <article
                 key={item.id}
+                itemScope
+                itemType="https://schema.org/Review"
                 className="volumetric-card-white group flex flex-col justify-between rounded-3xl p-7"
               >
+                <meta itemProp="datePublished" content={item.datePublished} />
+                <span
+                  itemProp="itemReviewed"
+                  itemScope
+                  itemType="https://schema.org/Course"
+                >
+                  <meta
+                    itemProp="name"
+                    content={t(reviewedCourse.title, lang)}
+                  />
+                  <meta
+                    itemProp="description"
+                    content={`${t(reviewedCourse.subtitle, lang)} ${t(
+                      reviewedCourse.outcome,
+                      lang
+                    )}`}
+                  />
+                  <link itemProp="url" href={reviewedCourseUrl} />
+                  <span
+                    itemProp="provider"
+                    itemScope
+                    itemType="https://schema.org/EducationalOrganization"
+                  >
+                    <meta itemProp="name" content="SOURCE iT" />
+                    <link itemProp="url" href="https://ai.sourceit.com.ua/" />
+                  </span>
+                </span>
+
                 <div>
-                  <div className="text-xs font-bold text-slate-500">
-                    {t(item.courseTag, lang)}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="text-xs font-bold text-slate-500">
+                      {t(item.courseTag, lang)}
+                    </div>
+
+                    <div
+                      itemProp="reviewRating"
+                      itemScope
+                      itemType="https://schema.org/Rating"
+                      aria-label={t(UI_COPY.outcomesSection.ratingAriaLabel, lang)}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-50 px-2 py-0.5 text-xs font-extrabold text-amber-700 ring-1 ring-amber-200/80"
+                    >
+                      <meta
+                        itemProp="ratingValue"
+                        content={String(item.ratingValue)}
+                      />
+                      <meta itemProp="bestRating" content="5" />
+                      <meta itemProp="worstRating" content="1" />
+                      <Star
+                        className="h-3.5 w-3.5 fill-amber-400 text-amber-500"
+                        aria-hidden="true"
+                      />
+                      <span className="tabular-nums">
+                        {item.ratingValue.toFixed(1)}
+                      </span>
+                    </div>
                   </div>
 
                   <div
@@ -58,7 +118,10 @@ export function OutcomesSection({ lang }: OutcomesSectionProps) {
                     {t(item.metricBadge, lang)}
                   </div>
 
-                  <div className="mt-5 space-y-3 border-t border-sky-100 pt-5 text-sm leading-relaxed">
+                  <div
+                    itemProp="reviewBody"
+                    className="mt-5 space-y-3 border-t border-sky-100 pt-5 text-sm leading-relaxed"
+                  >
                     <p className="text-slate-600">
                       <span className="font-bold text-slate-900">
                         {t(UI_COPY.outcomesSection.beforeLabel, lang)}{' '}
@@ -74,7 +137,12 @@ export function OutcomesSection({ lang }: OutcomesSectionProps) {
                   </div>
                 </div>
 
-                <div className="mt-7 flex items-center gap-3.5 border-t border-sky-100 pt-5">
+                <div
+                  itemProp="author"
+                  itemScope
+                  itemType="https://schema.org/Person"
+                  className="mt-7 flex items-center gap-3.5 border-t border-sky-100 pt-5"
+                >
                   <div
                     className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-white p-[2px] shadow-[0_8px_18px_-8px_rgba(2,132,199,0.35)] ring-2 ${
                       isOrange ? 'ring-[#F58220]/45' : 'ring-[#00AEEF]/45'
@@ -112,10 +180,16 @@ export function OutcomesSection({ lang }: OutcomesSectionProps) {
                   </div>
 
                   <div className="min-w-0">
-                    <div className="font-display truncate text-base font-extrabold text-slate-950">
+                    <div
+                      itemProp="name"
+                      className="font-display truncate text-base font-extrabold text-slate-950"
+                    >
                       {authorName}
                     </div>
-                    <div className="mt-0.5 text-xs font-semibold leading-snug text-slate-500">
+                    <div
+                      itemProp="jobTitle"
+                      className="mt-0.5 text-xs font-semibold leading-snug text-slate-500"
+                    >
                       {t(item.role, lang)}
                     </div>
                   </div>

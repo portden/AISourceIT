@@ -4,7 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({ isSsrBuild }) => {
   return {
     plugins: [
       react(),
@@ -16,7 +16,7 @@ export default defineConfig(() => {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
-          if (error) {
+          if (error || isSsrBuild) {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
@@ -36,33 +36,23 @@ export default defineConfig(() => {
     build: {
       target: 'es2020',
       cssCodeSplit: true,
-      rollupOptions: {
-        output: {
-          manualChunks(id) {
-            if (id.includes('node_modules/three')) {
-              return 'vendor-three';
-            }
-            if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) {
-              return 'vendor-motion';
-            }
-            if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
-              return 'vendor-react';
-            }
-            if (
-              id.includes('VolumetricBenefitsSection') ||
-              id.includes('ImpactSimulatorSection') ||
-              id.includes('OutcomesSection') ||
-              id.includes('FaqSection') ||
-              id.includes('EnrollmentSection') ||
-              id.includes('SyllabusModal') ||
-              id.includes('TiltCard') ||
-              id.includes('components/Footer')
-            ) {
-              return 'below-fold';
-            }
+      rollupOptions: isSsrBuild
+        ? undefined
+        : {
+            output: {
+              manualChunks(id) {
+                if (id.includes('node_modules/three')) {
+                  return 'vendor-three';
+                }
+                if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) {
+                  return 'vendor-motion';
+                }
+                if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
+                  return 'vendor-react';
+                }
+              },
+            },
           },
-        },
-      },
     },
     server: {
       // HMR is disabled in AI Studio via DISABLE_HMR env var.

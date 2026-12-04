@@ -25,6 +25,7 @@
     <link rel="alternate" hreflang="uk-UA" href="https://ai.sourceit.com.ua/" />
     <link rel="alternate" hreflang="ru-UA" href="https://ai.sourceit.com.ua/?lang=ru" />
     <link rel="alternate" hreflang="x-default" href="https://ai.sourceit.com.ua/" />
+    <link rel="alternate" type="text/plain" title="LLM Context" href="/llms.txt" />
     <meta property="og:site_name" content="SOURCE iT AI" />
     <meta property="og:url" content="https://ai.sourceit.com.ua/" />
     <meta property="og:locale" content="uk_UA" />
@@ -64,6 +65,7 @@
             "@id": "https://ai.sourceit.com.ua/#organization",
             "name": "SOURCE iT",
             "alternateName": ["SOURCE iT AI", "Курси ШІ SOURCE iT", "Курсы ИИ SOURCE iT"],
+            "description": "Навчальний центр практичної IT- та AI-освіти з досвідом підготовки фахівців із 2013 року.",
             "url": "https://ai.sourceit.com.ua/",
             "sameAs": ["https://sourceit.com.ua/"],
             "logo": {
@@ -76,6 +78,26 @@
             "telephone": "+380665532222",
             "email": "info@sourceit.com.ua",
             "foundingDate": "2013",
+            "knowsAbout": [
+              "Artificial Intelligence",
+              "Prompt Engineering",
+              "ChatGPT",
+              "Claude",
+              "Gemini",
+              "n8n Automation",
+              "RAG Systems",
+              "Cursor AI",
+              "AI Agents",
+              "Corporate AI Adoption"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+380665532222",
+              "email": "info@sourceit.com.ua",
+              "contactType": "admissions",
+              "availableLanguage": ["Ukrainian", "Russian"],
+              "areaServed": ["UA", "EU"]
+            },
             "areaServed": [
               { "@type": "Country", "name": "Ukraine" },
               { "@type": "Place", "name": "Europe" }
@@ -162,8 +184,19 @@
                     "@type": "CourseInstance",
                     "courseMode": "Online",
                     "courseWorkload": "PT24H",
+                    "startDate": "2026-12-14T19:00:00+02:00",
+                    "endDate": "2027-01-25T21:00:00+02:00",
                     "inLanguage": "uk-UA",
-                    "location": { "@type": "VirtualLocation", "url": "https://ai.sourceit.com.ua/" },
+                    "courseSchedule": {
+                      "@type": "Schedule",
+                      "repeatFrequency": "P1W",
+                      "repeatCount": 6,
+                      "byDay": ["https://schema.org/Tuesday", "https://schema.org/Thursday"],
+                      "startTime": "19:00",
+                      "endTime": "21:00",
+                      "scheduleTimezone": "Europe/Kyiv"
+                    },
+                    "location": { "@type": "VirtualLocation", "url": "https://ai.sourceit.com.ua/#course-prompt-creative" },
                     "instructor": { "@type": "Organization", "name": "SOURCE iT" }
                   }
                 }
@@ -195,8 +228,19 @@
                     "@type": "CourseInstance",
                     "courseMode": "Online",
                     "courseWorkload": "PT32H",
+                    "startDate": "2026-12-18T19:00:00+02:00",
+                    "endDate": "2027-02-12T21:00:00+02:00",
                     "inLanguage": "uk-UA",
-                    "location": { "@type": "VirtualLocation", "url": "https://ai.sourceit.com.ua/" },
+                    "courseSchedule": {
+                      "@type": "Schedule",
+                      "repeatFrequency": "P1W",
+                      "repeatCount": 8,
+                      "byDay": ["https://schema.org/Tuesday", "https://schema.org/Thursday"],
+                      "startTime": "19:00",
+                      "endTime": "21:00",
+                      "scheduleTimezone": "Europe/Kyiv"
+                    },
+                    "location": { "@type": "VirtualLocation", "url": "https://ai.sourceit.com.ua/#course-ai-automation" },
                     "instructor": { "@type": "Organization", "name": "SOURCE iT" }
                   }
                 }
@@ -228,8 +272,19 @@
                     "@type": "CourseInstance",
                     "courseMode": "Online",
                     "courseWorkload": "PT40H",
+                    "startDate": "2026-12-21T19:00:00+02:00",
+                    "endDate": "2027-03-01T21:00:00+02:00",
                     "inLanguage": "uk-UA",
-                    "location": { "@type": "VirtualLocation", "url": "https://ai.sourceit.com.ua/" },
+                    "courseSchedule": {
+                      "@type": "Schedule",
+                      "repeatFrequency": "P1W",
+                      "repeatCount": 10,
+                      "byDay": ["https://schema.org/Tuesday", "https://schema.org/Thursday"],
+                      "startTime": "19:00",
+                      "endTime": "21:00",
+                      "scheduleTimezone": "Europe/Kyiv"
+                    },
+                    "location": { "@type": "VirtualLocation", "url": "https://ai.sourceit.com.ua/#course-ai-engineering" },
                     "instructor": { "@type": "Organization", "name": "SOURCE iT" }
                   }
                 }
@@ -261,8 +316,19 @@
                     "@type": "CourseInstance",
                     "courseMode": "Online",
                     "courseWorkload": "PT20H",
+                    "startDate": "2026-12-22T19:00:00+02:00",
+                    "endDate": "2027-01-26T21:00:00+02:00",
                     "inLanguage": "uk-UA",
-                    "location": { "@type": "VirtualLocation", "url": "https://ai.sourceit.com.ua/" },
+                    "courseSchedule": {
+                      "@type": "Schedule",
+                      "repeatFrequency": "P1W",
+                      "repeatCount": 5,
+                      "byDay": ["https://schema.org/Tuesday", "https://schema.org/Thursday"],
+                      "startTime": "19:00",
+                      "endTime": "21:00",
+                      "scheduleTimezone": "Europe/Kyiv"
+                    },
+                    "location": { "@type": "VirtualLocation", "url": "https://ai.sourceit.com.ua/#course-ai-leadership" },
                     "instructor": { "@type": "Organization", "name": "SOURCE iT" }
                   }
                 }
@@ -359,7 +425,7 @@
     </noscript>
   </head>
   <body class="bg-[#F5F9FF] text-[#0F172A] antialiased selection:bg-[#0EA5E9]/20 selection:text-[#0369A1]">
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

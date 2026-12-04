@@ -29,6 +29,9 @@ export interface Course {
   lessonsCount: LocalizedText;
   level: LocalizedText;
   nextCohort: LocalizedText;
+  cohortStartIso: string;
+  cohortEndIso: string;
+  workloadIso: string;
   priceUah: number;
   accentColor: 'sky' | 'orange';
   imageSrc: string;
@@ -48,6 +51,9 @@ export interface BenefitItem {
 
 export interface TestimonialItem {
   id: string;
+  courseId: string;
+  ratingValue: number;
+  datePublished: string;
   avatarSrc: string;
   name: LocalizedText;
   role: LocalizedText;

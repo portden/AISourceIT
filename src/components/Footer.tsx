@@ -23,9 +23,9 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
               {t(UI_COPY.footer.tagline, lang)}
             </p>
-            <p className="mt-2 text-xs font-medium text-slate-500">
+            <address className="mt-2 not-italic text-xs font-medium text-slate-500">
               {t(UI_COPY.footer.address, lang)}
-            </p>
+            </address>
           </div>
 
           <div className="md:col-span-3">

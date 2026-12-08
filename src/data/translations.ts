@@ -102,6 +102,7 @@ export const UI_COPY = {
       business: { uk: 'Для бізнесу', ru: 'Для бизнеса' },
     } as Record<CourseCategory, { uk: string; ru: string }>,
     toolsPrefix: { uk: 'Інструменти:', ru: 'Инструменты:' },
+    instructorLabel: { uk: 'Викладач курсу', ru: 'Преподаватель курса' },
     nextStartLabel: { uk: 'Найближчий старт:', ru: 'Ближайший старт:' },
     syllabusBtn: { uk: 'Програма курсу', ru: 'Программа курса' },
     enrollBtn: { uk: 'Записатися', ru: 'Записаться' },
@@ -351,6 +352,18 @@ export const COURSES: Course[] = [
       uk: 'Власна бібліотека з 40+ робочих промптів, налаштовані GPT-асистенти та завершений дизайн- або маркетинговий кейс.',
       ru: 'Собственная библиотека из 40+ рабочих промптов, настроенные GPT-ассистенты и завершённый дизайн- или маркетинговый кейс.',
     },
+    instructor: {
+      name: { uk: 'Олександра Коваленко', ru: 'Александра Коваленко' },
+      role: {
+        uk: 'Lead AI Creative Strategist, Brand & Marketing AI',
+        ru: 'Lead AI Creative Strategist, Brand & Marketing AI',
+      },
+      experience: {
+        uk: '7+ років у продуктовому маркетингу та дизайн-системах. Керувала впровадженням ChatGPT, Claude та Midjourney у креативних агенціях Києва та Варшави, побудувала 60+ бренд-асистентів і контент-пайплайнів.',
+        ru: '7+ лет в продуктовом маркетинге и дизайн-системах. Руководила внедрением ChatGPT, Claude и Midjourney в креативных агентствах Киева и Варшавы, построила 60+ бренд-ассистентов и контент-пайплайнов.',
+      },
+      avatarSrc: '/src/assets/images/instructor_oleksandra_kovalenko.webp',
+    },
     modules: [
       {
         id: 'pc-1',
@@ -440,6 +453,18 @@ export const COURSES: Course[] = [
     outcome: {
       uk: '3 розгорнуті робочі автоматизації: AI-бот для CRM, автосортування лідів із пошти та щоденний аналітичний дайджест.',
       ru: '3 развёрнутые рабочие автоматизации: AI-бот для CRM, автосортировка лидов из почты и ежедневный аналитический дайджест.',
+    },
+    instructor: {
+      name: { uk: 'Артем Литвиненко', ru: 'Артём Литвиненко' },
+      role: {
+        uk: 'Head of No-Code & AI Automation Architect',
+        ru: 'Head of No-Code & AI Automation Architect',
+      },
+      experience: {
+        uk: '8 років в операційній автоматизації та CRM-інтеграціях. Впровадив 90+ виробничих сценаріїв на базі n8n, Make та OpenAI API для e-commerce, логістики та SaaS — скоротив обробку лідів у командах до 4×.',
+        ru: '8 лет в операционной автоматизации и CRM-интеграциях. Внедрил 90+ продакшн-сценариев на базе n8n, Make и OpenAI API для e-commerce, логистики и SaaS — сократил обработку лидов в командах до 4×.',
+      },
+      avatarSrc: '/src/assets/images/instructor_artem_lytvynenko.webp',
     },
     modules: [
       {
@@ -531,6 +556,18 @@ export const COURSES: Course[] = [
       uk: 'Продакшн-сервіс з RAG-пошуком, стрімінгом відповідей, tool-calling агентом та налаштованими автотестами якості.',
       ru: 'Продакшн-сервис с RAG-поиском, стримингом ответов, tool-calling агентом и настроенными автотестами качества.',
     },
+    instructor: {
+      name: { uk: 'Віктор Марченко', ru: 'Виктор Марченко' },
+      role: {
+        uk: 'Principal AI Engineer & LLM Systems Architect',
+        ru: 'Principal AI Engineer & LLM Systems Architect',
+      },
+      experience: {
+        uk: '10+ років у backend та ML/LLM-розробці (TypeScript, Python, pgvector). Проєктує мультиагентні системи на LangGraph, гібридний RAG-пошук і eval-пайплайни для фінтех- та enterprise-продуктів у Європі.',
+        ru: '10+ лет в backend и ML/LLM-разработке (TypeScript, Python, pgvector). Проектирует мультиагентные системы на LangGraph, гибридный RAG-поиск и eval-пайплайны для финтех- и enterprise-продуктов в Европе.',
+      },
+      avatarSrc: '/src/assets/images/instructor_viktor_marchenko.webp',
+    },
     modules: [
       {
         id: 'ae-1',
@@ -620,6 +657,18 @@ export const COURSES: Course[] = [
     outcome: {
       uk: 'Готова 90-денна дорожня карта AI-трансформації вашої компанії, корпоративний регламент безпеки та пілотний кейс.',
       ru: 'Готовая 90-дневная дорожная карта AI-трансформации вашей компании, корпоративный регламент безопасности и пилотный кейс.',
+    },
+    instructor: {
+      name: { uk: 'Денис Ткаченко', ru: 'Денис Ткаченко' },
+      role: {
+        uk: 'AI Transformation Advisor & Ex-CTO',
+        ru: 'AI Transformation Advisor & Ex-CTO',
+      },
+      experience: {
+        uk: '12 років на позиціях CTO та керівника технологічних напрямів. Провів AI-аудит і запустив корпоративні впровадження Enterprise GPT/Claude із Zero Data Retention для 25+ українських і європейських компаній (ROI від +180%).',
+        ru: '12 лет на позициях CTO и руководителя технологических направлений. Провёл AI-аудит и запустил корпоративные внедрения Enterprise GPT/Claude с Zero Data Retention для 25+ украинских и европейских компаний (ROI от +180%).',
+      },
+      avatarSrc: '/src/assets/images/instructor_denys_tkachenko.webp',
     },
     modules: [
       {

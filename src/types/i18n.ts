@@ -20,6 +20,13 @@ export interface CourseModule {
   };
 }
 
+export interface CourseInstructor {
+  name: LocalizedText;
+  role: LocalizedText;
+  experience: LocalizedText;
+  avatarSrc: string;
+}
+
 export interface Course {
   id: string;
   category: Exclude<CourseCategory, 'all'>;
@@ -38,6 +45,7 @@ export interface Course {
   imageAlt: LocalizedText;
   tools: string[];
   outcome: LocalizedText;
+  instructor: CourseInstructor;
   modules: CourseModule[];
 }
 

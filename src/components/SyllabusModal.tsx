@@ -73,6 +73,35 @@ export function SyllabusModal({
           {t(course.subtitle, lang)}
         </p>
 
+        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-sky-100 bg-[#F8FCFF] p-3.5">
+          <img
+            src={course.instructor.avatarSrc}
+            alt={t(course.instructor.name, lang)}
+            width={48}
+            height={48}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="h-12 w-12 shrink-0 rounded-full object-cover object-top ring-2 ring-[#00AEEF]/40"
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline gap-x-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                {t(UI_COPY.coursesSection.instructorLabel, lang)}
+              </span>
+              <span className="text-xs font-bold text-[#0082C2]">
+                {t(course.instructor.role, lang)}
+              </span>
+            </div>
+            <div className="font-display text-sm font-extrabold text-slate-950">
+              {t(course.instructor.name, lang)}
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              {t(course.instructor.experience, lang)}
+            </p>
+          </div>
+        </div>
+
         <div className="mt-6">
           <h4 className="font-display text-sm font-bold text-slate-950">
             {t(UI_COPY.modal.modulesHeading, lang)}

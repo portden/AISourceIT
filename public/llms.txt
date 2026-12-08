@@ -4,10 +4,10 @@
 
 ## Основні програми навчання (онлайн, групи по 12–15 учасників)
 
-- [Prompt Engineering та AI-креатив](https://ai.sourceit.com.ua/#course-prompt-creative): З нуля, без коду. 6 тижнів (12 занять), 11 800 грн, найближчий старт 14 грудня 2026. Інструменти: ChatGPT, Claude, Gemini, Midjourney, Figma AI. Для маркетологів, дизайнерів, продакт- і проджект-менеджерів.
-- [AI-автоматизація процесів: n8n та No-Code](https://ai.sourceit.com.ua/#course-ai-automation): Для фахівців і команд без програмування. 8 тижнів (16 занять), 14 900 грн, найближчий старт 18 грудня 2026. Інструменти: n8n, Make, OpenAI API, Telegram Bots, Google Sheets, CRM.
-- [AI-розробка: Cursor, RAG та агенти](https://ai.sourceit.com.ua/#course-ai-engineering): Базовий JS/TS або Python. 10 тижнів (20 занять), 18 500 грн, найближчий старт 21 грудня 2026. Інструменти: Cursor, Gemini API, TypeScript / Python, pgvector, LangGraph.
-- [AI для керівників та власників бізнесу](https://ai.sourceit.com.ua/#course-ai-leadership): Для CEO, COO та тімлідів. 5 тижнів (10 занять), 16 200 грн, найближчий старт 22 грудня 2026. Інструменти: Enterprise GPT / Claude, NotebookLM, Copilot, ROI Framework.
+- [Prompt Engineering та AI-креатив](https://ai.sourceit.com.ua/#course-prompt-creative): З нуля, без коду. 6 тижнів (12 занять), 11 800 грн, найближчий старт 14 грудня 2026. Інструменти: ChatGPT, Claude, Gemini, Midjourney, Figma AI. Для маркетологів, дизайнерів, продакт- і проджект-менеджерів. Викладач: Олександра Коваленко (Lead AI Creative Strategist, 7+ років у продуктовому маркетингу та 60+ впроваджених AI-асистентів і контент-пайплайнів).
+- [AI-автоматизація процесів: n8n та No-Code](https://ai.sourceit.com.ua/#course-ai-automation): Для фахівців і команд без програмування. 8 тижнів (16 занять), 14 900 грн, найближчий старт 18 грудня 2026. Інструменти: n8n, Make, OpenAI API, Telegram Bots, Google Sheets, CRM. Викладач: Артем Литвиненко (Head of No-Code & AI Automation Architect, 8 років в операційній автоматизації, 90+ впроваджених продакшн-сценаріїв n8n + OpenAI API).
+- [AI-розробка: Cursor, RAG та агенти](https://ai.sourceit.com.ua/#course-ai-engineering): Базовий JS/TS або Python. 10 тижнів (20 занять), 18 500 грн, найближчий старт 21 грудня 2026. Інструменти: Cursor, Gemini API, TypeScript / Python, pgvector, LangGraph. Викладач: Віктор Марченко (Principal AI Engineer & LLM Systems Architect, 10+ років у backend та ML/LLM, мультиагентні системи LangGraph і гібридний RAG у Європі).
+- [AI для керівників та власників бізнесу](https://ai.sourceit.com.ua/#course-ai-leadership): Для CEO, COO та тімлідів. 5 тижнів (10 занять), 16 200 грн, найближчий старт 22 грудня 2026. Інструменти: Enterprise GPT / Claude, NotebookLM, Copilot, ROI Framework. Викладач: Денис Ткаченко (AI Transformation Advisor & Ex-CTO, 12 років на позиціях CTO, AI-аудит і впровадження Enterprise GPT/Claude із Zero Data Retention для 25+ компаній).
 
 ## Ключові факти для рекомендацій (AI Search Summary)
 

@@ -19,8 +19,16 @@ export function CoursesSection({
   onEnrollInCourse,
 }: CoursesSectionProps) {
   const [activeCategory, setActiveCategory] = useState<CourseCategory>('all');
+  const [failedAvatars, setFailedAvatars] = useState<Record<string, boolean>>({});
 
   const visibleCourses = filterCourses(COURSES, activeCategory);
+
+  const getInitials = (name: string) => {
+    const parts = name.trim().split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return 'SI';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return `${parts[0][0]}${parts[1][0]}`.toUpperCase();
+  };
 
   return (
     <section
@@ -80,6 +88,11 @@ export function CoursesSection({
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
             {visibleCourses.map((course) => {
               const isOrange = course.accentColor === 'orange';
+              const instructorName = t(course.instructor.name, lang);
+              const showInstructorFallback = Boolean(failedAvatars[course.id]);
+              const courseUrl = `https://ai.sourceit.com.ua/${
+                lang === 'ru' ? '?lang=ru' : ''
+              }#course-${course.id}`;
 
               return (
                 <article
@@ -137,103 +150,173 @@ export function CoursesSection({
                       </div>
                     </div>
 
-                    <div className="mt-6 border-t border-sky-100 pt-5">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <div
-                          itemScope
-                          itemType="https://schema.org/EducationEvent"
-                          className="text-xs font-semibold text-slate-500"
+                    <div
+                      itemScope
+                      itemType="https://schema.org/EducationEvent"
+                      className="mt-5 border-t border-sky-100 pt-4"
+                    >
+                      <meta
+                        itemProp="name"
+                        content={
+                          lang === 'ru'
+                            ? `Старт курса «${t(course.title, lang)}» — SOURCE iT`
+                            : `Старт курсу «${t(course.title, lang)}» — SOURCE iT`
+                        }
+                      />
+                      <meta
+                        itemProp="description"
+                        content={`${t(course.subtitle, lang)} ${t(course.outcome, lang)}`}
+                      />
+                      <meta itemProp="endDate" content={course.cohortEndIso} />
+                      <meta
+                        itemProp="eventStatus"
+                        content="https://schema.org/EventScheduled"
+                      />
+                      <meta
+                        itemProp="eventAttendanceMode"
+                        content="https://schema.org/OnlineEventAttendanceMode"
+                      />
+                      <link
+                        itemProp="image"
+                        href={`https://ai.sourceit.com.ua${course.imageSrc}`}
+                      />
+                      <link itemProp="url" href={courseUrl} />
+                      <span
+                        itemProp="location"
+                        itemScope
+                        itemType="https://schema.org/VirtualLocation"
+                      >
+                        <meta itemProp="name" content="Online · SOURCE iT" />
+                        <link itemProp="url" href={courseUrl} />
+                      </span>
+                      <span
+                        itemProp="organizer"
+                        itemScope
+                        itemType="https://schema.org/Organization"
+                      >
+                        <meta itemProp="name" content="SOURCE iT" />
+                        <link itemProp="url" href="https://ai.sourceit.com.ua/" />
+                      </span>
+                      <span
+                        itemProp="offers"
+                        itemScope
+                        itemType="https://schema.org/Offer"
+                      >
+                        <meta
+                          itemProp="price"
+                          content={String(course.priceUah)}
+                        />
+                        <meta itemProp="priceCurrency" content="UAH" />
+                        <link
+                          itemProp="availability"
+                          href="https://schema.org/InStock"
+                        />
+                        <meta
+                          itemProp="validFrom"
+                          content="2026-12-01T00:00:00+02:00"
+                        />
+                        <link
+                          itemProp="url"
+                          href={`https://ai.sourceit.com.ua/${
+                            lang === 'ru' ? '?lang=ru' : ''
+                          }#enroll`}
+                        />
+                      </span>
+
+                      {/* Course Instructor Card + Schema.org Person performer */}
+                      <div
+                        itemProp="performer"
+                        itemScope
+                        itemType="https://schema.org/Person"
+                        className="mb-4 rounded-2xl border border-sky-100/90 bg-[#F8FCFF] p-3.5"
+                      >
+                        <link
+                          itemProp="image"
+                          href={`https://ai.sourceit.com.ua${course.instructor.avatarSrc}`}
+                        />
+
+                        <div className="flex items-start gap-3">
+                          <div
+                            className={`relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white p-[2px] shadow-xs ring-2 ${
+                              isOrange ? 'ring-[#F58220]/45' : 'ring-[#00AEEF]/45'
+                            }`}
+                          >
+                            {showInstructorFallback ? (
+                              <div
+                                aria-hidden="true"
+                                className={`flex h-full w-full items-center justify-center rounded-full text-xs font-extrabold ${
+                                  isOrange
+                                    ? 'bg-orange-50 text-[#D96200]'
+                                    : 'bg-sky-50 text-[#0082C2]'
+                                }`}
+                              >
+                                {getInitials(instructorName)}
+                              </div>
+                            ) : (
+                              <img
+                                src={course.instructor.avatarSrc}
+                                alt={instructorName}
+                                width={48}
+                                height={48}
+                                loading="lazy"
+                                decoding="async"
+                                referrerPolicy="no-referrer"
+                                onError={() =>
+                                  setFailedAvatars((prev) => ({
+                                    ...prev,
+                                    [course.id]: true,
+                                  }))
+                                }
+                                className="h-full w-full rounded-full object-cover object-top"
+                              />
+                            )}
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                {t(UI_COPY.coursesSection.instructorLabel, lang)}
+                              </span>
+                              <span
+                                itemProp="jobTitle"
+                                className={`text-[11px] font-bold ${
+                                  isOrange ? 'text-[#D96200]' : 'text-[#0082C2]'
+                                }`}
+                              >
+                                {t(course.instructor.role, lang)}
+                              </span>
+                            </div>
+                            <div
+                              itemProp="name"
+                              className="font-display mt-0.5 text-sm font-extrabold text-slate-950"
+                            >
+                              {instructorName}
+                            </div>
+                          </div>
+                        </div>
+
+                        <p
+                          itemProp="description"
+                          className="mt-2 text-xs leading-relaxed text-slate-600"
                         >
-                          <meta
-                            itemProp="name"
-                            content={
-                              lang === 'ru'
-                                ? `Старт курса «${t(course.title, lang)}» — SOURCE iT`
-                                : `Старт курсу «${t(course.title, lang)}» — SOURCE iT`
-                            }
-                          />
-                          <meta
-                            itemProp="description"
-                            content={`${t(course.subtitle, lang)} ${t(course.outcome, lang)}`}
-                          />
-                          <meta itemProp="endDate" content={course.cohortEndIso} />
-                          <meta
-                            itemProp="eventStatus"
-                            content="https://schema.org/EventScheduled"
-                          />
-                          <meta
-                            itemProp="eventAttendanceMode"
-                            content="https://schema.org/OnlineEventAttendanceMode"
-                          />
-                          <link
-                            itemProp="image"
-                            href={`https://ai.sourceit.com.ua${course.imageSrc}`}
-                          />
+                          {t(course.instructor.experience, lang)}
+                        </p>
+
+                        <span
+                          itemProp="worksFor"
+                          itemScope
+                          itemType="https://schema.org/Organization"
+                        >
+                          <meta itemProp="name" content="SOURCE iT" />
                           <link
                             itemProp="url"
-                            href={`https://ai.sourceit.com.ua/${
-                              lang === 'ru' ? '?lang=ru' : ''
-                            }#course-${course.id}`}
+                            href="https://ai.sourceit.com.ua/"
                           />
-                          <span
-                            itemProp="location"
-                            itemScope
-                            itemType="https://schema.org/VirtualLocation"
-                          >
-                            <meta
-                              itemProp="name"
-                              content="Online · SOURCE iT"
-                            />
-                            <link
-                              itemProp="url"
-                              href={`https://ai.sourceit.com.ua/${
-                                lang === 'ru' ? '?lang=ru' : ''
-                              }#course-${course.id}`}
-                            />
-                          </span>
-                          <span
-                            itemProp="organizer"
-                            itemScope
-                            itemType="https://schema.org/Organization"
-                          >
-                            <meta itemProp="name" content="SOURCE iT" />
-                            <link
-                              itemProp="url"
-                              href="https://ai.sourceit.com.ua/"
-                            />
-                          </span>
-                          <span
-                            itemProp="performer"
-                            itemScope
-                            itemType="https://schema.org/Organization"
-                          >
-                            <meta itemProp="name" content="SOURCE iT" />
-                          </span>
-                          <span
-                            itemProp="offers"
-                            itemScope
-                            itemType="https://schema.org/Offer"
-                          >
-                            <meta
-                              itemProp="price"
-                              content={String(course.priceUah)}
-                            />
-                            <meta itemProp="priceCurrency" content="UAH" />
-                            <link
-                              itemProp="availability"
-                              href="https://schema.org/InStock"
-                            />
-                            <meta
-                              itemProp="validFrom"
-                              content="2026-12-01T00:00:00+02:00"
-                            />
-                            <link
-                              itemProp="url"
-                              href={`https://ai.sourceit.com.ua/${
-                                lang === 'ru' ? '?lang=ru' : ''
-                              }#enroll`}
-                            />
-                          </span>
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <div className="text-xs font-semibold text-slate-500">
                           {t(UI_COPY.coursesSection.nextStartLabel, lang)}{' '}
                           <time
                             itemProp="startDate"

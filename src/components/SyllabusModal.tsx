@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, X, ZoomIn } from 'lucide-react';
 import { useEffect } from 'react';
 import { UI_COPY, t } from '../data/translations';
 import { Course, Language } from '../types/i18n';
@@ -8,6 +8,7 @@ interface SyllabusModalProps {
   course: Course | null;
   lang: Language;
   onClose: () => void;
+  onSelectInstructorPhoto: (course: Course) => void;
   onEnroll: (courseId: string) => void;
 }
 
@@ -15,6 +16,7 @@ export function SyllabusModal({
   course,
   lang,
   onClose,
+  onSelectInstructorPhoto,
   onEnroll,
 }: SyllabusModalProps) {
   useEffect(() => {
@@ -74,16 +76,30 @@ export function SyllabusModal({
         </p>
 
         <div className="mt-4 flex items-start gap-3 rounded-2xl border border-sky-100 bg-[#F8FCFF] p-3.5">
-          <img
-            src={course.instructor.avatarSrc}
-            alt={t(course.instructor.name, lang)}
-            width={48}
-            height={48}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            className="h-12 w-12 shrink-0 rounded-full object-cover object-top ring-2 ring-[#00AEEF]/40"
-          />
+          <button
+            type="button"
+            onClick={() => onSelectInstructorPhoto(course)}
+            aria-label={`${t(UI_COPY.coursesSection.zoomPhotoLabel, lang)}: ${t(course.instructor.name, lang)}`}
+            title={t(UI_COPY.coursesSection.zoomPhotoLabel, lang)}
+            className="group/avatar relative h-12 w-12 shrink-0 cursor-zoom-in rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00AEEF]"
+          >
+            <img
+              src={course.instructor.avatarSrc}
+              alt={t(course.instructor.name, lang)}
+              width={48}
+              height={48}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="h-12 w-12 rounded-full object-cover object-top ring-2 ring-[#00AEEF]/40 transition-transform duration-200 group-hover/avatar:scale-105"
+            />
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-0.5 -right-0.5 flex h-4.5 w-4.5 items-center justify-center rounded-full border border-sky-100 bg-white text-slate-700 shadow-xs transition-colors group-hover/avatar:border-[#00AEEF] group-hover/avatar:bg-[#00AEEF] group-hover/avatar:text-white"
+            >
+              <ZoomIn className="h-2.5 w-2.5" />
+            </span>
+          </button>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline gap-x-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">

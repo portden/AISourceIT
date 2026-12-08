@@ -16,6 +16,12 @@ const SyllabusModal = lazy(() =>
   import('./components/SyllabusModal').then((m) => ({ default: m.SyllabusModal }))
 );
 
+const InstructorPhotoModal = lazy(() =>
+  import('./components/InstructorPhotoModal').then((m) => ({
+    default: m.InstructorPhotoModal,
+  }))
+);
+
 interface AppProps {
   initialLang?: Language;
 }
@@ -26,6 +32,8 @@ export default function App({ initialLang }: AppProps) {
   );
   const [selectedCourseId, setSelectedCourseId] = useState<string>(COURSES[0].id);
   const [syllabusCourse, setSyllabusCourse] = useState<Course | null>(null);
+  const [zoomedInstructorCourse, setZoomedInstructorCourse] =
+    useState<Course | null>(null);
 
   useEffect(() => {
     syncLanguageUrl(lang);
@@ -69,6 +77,7 @@ export default function App({ initialLang }: AppProps) {
         <CoursesSection
           lang={lang}
           onSelectCourseForSyllabus={(course) => setSyllabusCourse(course)}
+          onSelectInstructorPhoto={(course) => setZoomedInstructorCourse(course)}
           onEnrollInCourse={(courseId) => scrollToEnroll(courseId)}
         />
 
@@ -98,7 +107,20 @@ export default function App({ initialLang }: AppProps) {
             course={syllabusCourse}
             lang={lang}
             onClose={() => setSyllabusCourse(null)}
+            onSelectInstructorPhoto={(course) =>
+              setZoomedInstructorCourse(course)
+            }
             onEnroll={(courseId) => scrollToEnroll(courseId)}
+          />
+        </Suspense>
+      )}
+
+      {zoomedInstructorCourse && (
+        <Suspense fallback={null}>
+          <InstructorPhotoModal
+            course={zoomedInstructorCourse}
+            lang={lang}
+            onClose={() => setZoomedInstructorCourse(null)}
           />
         </Suspense>
       )}

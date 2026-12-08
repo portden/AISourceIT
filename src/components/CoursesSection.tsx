@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ZoomIn } from 'lucide-react';
 import { useState } from 'react';
 import { COURSES, UI_COPY, t } from '../data/translations';
 import { Course, CourseCategory, Language } from '../types/i18n';
@@ -8,6 +8,7 @@ import { CourseAnimatedVisual } from './CourseAnimatedVisual';
 interface CoursesSectionProps {
   lang: Language;
   onSelectCourseForSyllabus: (course: Course) => void;
+  onSelectInstructorPhoto: (course: Course) => void;
   onEnrollInCourse: (courseId: string) => void;
 }
 
@@ -16,6 +17,7 @@ const CATEGORIES: CourseCategory[] = ['all', 'specialists', 'developers', 'busin
 export function CoursesSection({
   lang,
   onSelectCourseForSyllabus,
+  onSelectInstructorPhoto,
   onEnrollInCourse,
 }: CoursesSectionProps) {
   const [activeCategory, setActiveCategory] = useState<CourseCategory>('all');
@@ -232,45 +234,63 @@ export function CoursesSection({
                       >
                         <link
                           itemProp="image"
-                          href={`https://ai.sourceit.com.ua${course.instructor.avatarSrc}`}
+                          href={`https://ai.sourceit.com.ua${course.instructor.avatarFullSrc}`}
                         />
 
                         <div className="flex items-start gap-3">
-                          <div
-                            className={`relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-white p-[2px] shadow-xs ring-2 ${
-                              isOrange ? 'ring-[#F58220]/45' : 'ring-[#00AEEF]/45'
-                            }`}
+                          <button
+                            type="button"
+                            onClick={() => onSelectInstructorPhoto(course)}
+                            aria-label={`${t(UI_COPY.coursesSection.zoomPhotoLabel, lang)}: ${instructorName}`}
+                            title={t(UI_COPY.coursesSection.zoomPhotoLabel, lang)}
+                            className="group/avatar relative h-12 w-12 shrink-0 cursor-zoom-in rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00AEEF]"
                           >
-                            {showInstructorFallback ? (
-                              <div
-                                aria-hidden="true"
-                                className={`flex h-full w-full items-center justify-center rounded-full text-xs font-extrabold ${
-                                  isOrange
-                                    ? 'bg-orange-50 text-[#D96200]'
-                                    : 'bg-sky-50 text-[#0082C2]'
-                                }`}
-                              >
-                                {getInitials(instructorName)}
-                              </div>
-                            ) : (
-                              <img
-                                src={course.instructor.avatarSrc}
-                                alt={instructorName}
-                                width={48}
-                                height={48}
-                                loading="lazy"
-                                decoding="async"
-                                referrerPolicy="no-referrer"
-                                onError={() =>
-                                  setFailedAvatars((prev) => ({
-                                    ...prev,
-                                    [course.id]: true,
-                                  }))
-                                }
-                                className="h-full w-full rounded-full object-cover object-top"
-                              />
-                            )}
-                          </div>
+                            <span
+                              className={`block h-full w-full overflow-hidden rounded-full bg-white p-[2px] shadow-xs ring-2 transition-transform duration-200 group-hover/avatar:scale-105 ${
+                                isOrange ? 'ring-[#F58220]/45' : 'ring-[#00AEEF]/45'
+                              }`}
+                            >
+                              {showInstructorFallback ? (
+                                <span
+                                  aria-hidden="true"
+                                  className={`flex h-full w-full items-center justify-center rounded-full text-xs font-extrabold ${
+                                    isOrange
+                                      ? 'bg-orange-50 text-[#D96200]'
+                                      : 'bg-sky-50 text-[#0082C2]'
+                                  }`}
+                                >
+                                  {getInitials(instructorName)}
+                                </span>
+                              ) : (
+                                <img
+                                  src={course.instructor.avatarSrc}
+                                  alt={instructorName}
+                                  width={48}
+                                  height={48}
+                                  loading="lazy"
+                                  decoding="async"
+                                  referrerPolicy="no-referrer"
+                                  onError={() =>
+                                    setFailedAvatars((prev) => ({
+                                      ...prev,
+                                      [course.id]: true,
+                                    }))
+                                  }
+                                  className="h-full w-full rounded-full object-cover object-top"
+                                />
+                              )}
+                            </span>
+                            <span
+                              aria-hidden="true"
+                              className={`absolute -bottom-0.5 -right-0.5 flex h-4.5 w-4.5 items-center justify-center rounded-full border border-sky-100 bg-white text-slate-700 shadow-xs transition-colors ${
+                                isOrange
+                                  ? 'group-hover/avatar:border-[#F58220] group-hover/avatar:bg-[#F58220] group-hover/avatar:text-white'
+                                  : 'group-hover/avatar:border-[#00AEEF] group-hover/avatar:bg-[#00AEEF] group-hover/avatar:text-white'
+                              }`}
+                            >
+                              <ZoomIn className="h-2.5 w-2.5" />
+                            </span>
+                          </button>
 
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">

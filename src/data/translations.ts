@@ -103,6 +103,7 @@ export const UI_COPY = {
     } as Record<CourseCategory, { uk: string; ru: string }>,
     toolsPrefix: { uk: 'Інструменти:', ru: 'Инструменты:' },
     instructorLabel: { uk: 'Викладач курсу', ru: 'Преподаватель курса' },
+    zoomPhotoLabel: { uk: 'Збільшити фото викладача', ru: 'Увеличить фото преподавателя' },
     nextStartLabel: { uk: 'Найближчий старт:', ru: 'Ближайший старт:' },
     syllabusBtn: { uk: 'Програма курсу', ru: 'Программа курса' },
     enrollBtn: { uk: 'Записатися', ru: 'Записаться' },
@@ -297,6 +298,7 @@ export const UI_COPY = {
   },
   modal: {
     closeLabel: { uk: 'Закрити програму курсу', ru: 'Закрыть программу курса' },
+    closePhotoLabel: { uk: 'Закрити фото викладача', ru: 'Закрыть фото преподавателя' },
     modulesHeading: { uk: 'Модулі та практика', ru: 'Модули и практика' },
     outcomeHeading: { uk: 'Результат після фіналу:', ru: 'Результат после финала:' },
     chooseCourseBtn: { uk: 'Записатися на цей курс', ru: 'Записаться на этот курс' },
@@ -363,6 +365,7 @@ export const COURSES: Course[] = [
         ru: '7+ лет в продуктовом маркетинге и дизайн-системах. Руководила внедрением ChatGPT, Claude и Midjourney в креативных агентствах Киева и Варшавы, построила 60+ бренд-ассистентов и контент-пайплайнов.',
       },
       avatarSrc: '/src/assets/images/instructor_oleksandra_kovalenko.webp',
+      avatarFullSrc: '/src/assets/images/instructor_oleksandra_kovalenko_full.webp',
     },
     modules: [
       {
@@ -465,6 +468,7 @@ export const COURSES: Course[] = [
         ru: '8 лет в операционной автоматизации и CRM-интеграциях. Внедрил 90+ продакшн-сценариев на базе n8n, Make и OpenAI API для e-commerce, логистики и SaaS — сократил обработку лидов в командах до 4×.',
       },
       avatarSrc: '/src/assets/images/instructor_artem_lytvynenko.webp',
+      avatarFullSrc: '/src/assets/images/instructor_artem_lytvynenko_full.webp',
     },
     modules: [
       {
@@ -567,6 +571,7 @@ export const COURSES: Course[] = [
         ru: '10+ лет в backend и ML/LLM-разработке (TypeScript, Python, pgvector). Проектирует мультиагентные системы на LangGraph, гибридный RAG-поиск и eval-пайплайны для финтех- и enterprise-продуктов в Европе.',
       },
       avatarSrc: '/src/assets/images/instructor_viktor_marchenko.webp',
+      avatarFullSrc: '/src/assets/images/instructor_viktor_marchenko_full.webp',
     },
     modules: [
       {
@@ -669,6 +674,7 @@ export const COURSES: Course[] = [
         ru: '12 лет на позициях CTO и руководителя технологических направлений. Провёл AI-аудит и запустил корпоративные внедрения Enterprise GPT/Claude с Zero Data Retention для 25+ украинских и европейских компаний (ROI от +180%).',
       },
       avatarSrc: '/src/assets/images/instructor_denys_tkachenko.webp',
+      avatarFullSrc: '/src/assets/images/instructor_denys_tkachenko_full.webp',
     },
     modules: [
       {

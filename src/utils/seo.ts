@@ -93,7 +93,7 @@ export function buildStructuredDataGraph(lang: Language, origin = PRODUCTION_ORI
             name: t(course.instructor.name, lang),
             jobTitle: t(course.instructor.role, lang),
             description: t(course.instructor.experience, lang),
-            image: `${origin}${course.instructor.avatarSrc}`,
+            image: `${origin}${course.instructor.avatarFullSrc}`,
             worksFor: { '@id': orgId },
           },
         },

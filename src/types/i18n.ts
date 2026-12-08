@@ -25,6 +25,7 @@ export interface CourseInstructor {
   role: LocalizedText;
   experience: LocalizedText;
   avatarSrc: string;
+  avatarFullSrc: string;
 }
 
 export interface Course {

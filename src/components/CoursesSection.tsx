@@ -25,12 +25,12 @@ export function CoursesSection({
   return (
     <section
       id="programs"
-      className="bg-atmospheric scroll-mt-20 py-18 sm:py-24"
+      className="bg-atmospheric scroll-mt-4 py-18 sm:scroll-mt-2 sm:py-24"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         {/* Section Header + Pill Filter Bar */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+          <div id="programs-heading" className="max-w-2xl scroll-mt-24">
             <p className="text-sm font-bold text-[#D96200]">
               {t(UI_COPY.coursesSection.eyebrow, lang)}
             </p>

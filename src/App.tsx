@@ -32,6 +32,15 @@ export default function App({ initialLang }: AppProps) {
     syncSeoHead(lang);
   }, [lang]);
 
+  const scrollToPrograms = () => {
+    const target =
+      document.getElementById('programs-heading') ??
+      document.getElementById('programs');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const scrollToEnroll = (courseId?: string) => {
     if (courseId) {
       setSelectedCourseId(courseId);
@@ -54,7 +63,7 @@ export default function App({ initialLang }: AppProps) {
         <HeroSection
           lang={lang}
           onChangeLang={setLang}
-          onPickProgramClick={() => scrollToEnroll()}
+          onPickProgramClick={scrollToPrograms}
         />
 
         <CoursesSection

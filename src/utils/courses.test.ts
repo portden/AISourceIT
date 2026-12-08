@@ -113,6 +113,7 @@ test('buildEnrollmentEmails formats exact admin and client email templates clean
     phoneCountryCode: 'UA',
     phone: '066 553 22 22',
     courseTitle: 'AI-автоматизация процессов: n8n и No-Code',
+    comment: '   ',
     lang: 'ru',
   });
 
@@ -123,5 +124,20 @@ test('buildEnrollmentEmails formats exact admin and client email templates clean
   assert.equal(
     ruEmails.clientBody,
     'Добрый день, Иван Петров!\nВы оставили заявку на курс "AI-автоматизация процессов: n8n и No-Code"\nЕсли вы правильно ввели свой номер телефона, то свяжемся с вами очень скоро!\n'
+  );
+
+  const ukWithComment = buildEnrollmentEmails({
+    name: 'Олена Коваль',
+    email: 'olena@example.com',
+    phoneCountryCode: 'UA',
+    phone: '050 111 22 33',
+    courseTitle: 'Prompt Engineering та AI-креатив',
+    comment: 'Хочу корпоративний формат\nдля команди',
+    lang: 'uk',
+  });
+
+  assert.equal(
+    ukWithComment.adminBody,
+    'Name: Олена Коваль\nEmail: olena@example.com\nPhone: +380501112233\nКурс: Prompt Engineering та AI-креатив\nКоментар: Хочу корпоративний формат для команди\n'
   );
 });

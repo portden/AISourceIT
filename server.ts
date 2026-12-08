@@ -87,6 +87,8 @@ async function handleEnrollment(req: Request, res: Response) {
       : '';
   const courseId =
     typeof body.courseId === 'string' ? body.courseId.trim() : '';
+  const comment =
+    typeof body.comment === 'string' ? body.comment.trim() : '';
   const lang: Language = body.lang === 'ru' ? 'ru' : 'uk';
 
   if (name.length < 2 || name.length > 120) {
@@ -117,6 +119,7 @@ async function handleEnrollment(req: Request, res: Response) {
     phoneCountryCode,
     phone: rawPhone,
     courseTitle,
+    comment,
     lang,
   });
 

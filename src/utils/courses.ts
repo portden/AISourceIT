@@ -142,6 +142,7 @@ export function buildEnrollmentEmails(params: {
   phoneCountryCode?: string;
   phone: string;
   courseTitle: string;
+  comment?: string;
   lang: Language;
 }): EnrollmentEmailPair {
   const cleanName = stripLineBreaks(params.name);
@@ -150,13 +151,15 @@ export function buildEnrollmentEmails(params: {
     ? formatFullPhone(params.phoneCountryCode, params.phone)
     : stripLineBreaks(params.phone);
   const cleanCourse = stripLineBreaks(params.courseTitle);
+  const cleanComment = params.comment ? stripLineBreaks(params.comment) : '';
 
   const adminSubject =
     params.lang === 'ru'
       ? `Заявка на курс "${cleanCourse}" — ${cleanName}`
       : `Заявка на курс «${cleanCourse}» — ${cleanName}`;
 
-  const adminBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${formattedPhone}\nКурс: ${cleanCourse}\n`;
+  const commentLine = cleanComment ? `Коментар: ${cleanComment}\n` : '';
+  const adminBody = `Name: ${cleanName}\nEmail: ${cleanEmail}\nPhone: ${formattedPhone}\nКурс: ${cleanCourse}\n${commentLine}`;
 
   const clientSubject =
     params.lang === 'ru'

@@ -85,6 +85,7 @@ $name = clean_body_line(isset($data['name']) ? $data['name'] : '');
 $email = clean_header_value(isset($data['email']) ? $data['email'] : '');
 $phone = clean_body_line(isset($data['phone']) ? $data['phone'] : '');
 $courseTitle = clean_body_line(isset($data['courseTitle']) ? $data['courseTitle'] : '');
+$comment = clean_body_line(isset($data['comment']) ? $data['comment'] : '');
 $lang = (isset($data['lang']) && $data['lang'] === 'ru') ? 'ru' : 'uk';
 
 if (utf8_len($name) < 2 || utf8_len($name) > 120) {
@@ -156,6 +157,9 @@ $adminSubject = ($lang === 'ru')
     : 'Заявка на курс «' . $courseTitle . '» — ' . $name;
 
 $adminBody = "Name: {$name}\r\nEmail: {$email}\r\nPhone: {$phone}\r\nКурс: {$courseTitle}\r\n";
+if ($comment !== '') {
+    $adminBody .= "Коментар: {$comment}\r\n";
+}
 
 // 2) Client confirmation email (exact requested template)
 $clientSubject = ($lang === 'ru')

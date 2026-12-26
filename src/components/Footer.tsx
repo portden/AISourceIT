@@ -9,7 +9,7 @@ interface FooterProps {
 
 export function Footer({ lang, onChangeLang }: FooterProps) {
   return (
-    <footer className="below-fold-section relative border-t border-slate-100 bg-white/85 py-14 backdrop-blur-lg">
+    <footer className="below-fold-section relative border-t border-[#00AEEF]/25 bg-[#F4FAFF]/88 py-14 backdrop-blur-xl">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -99,7 +99,7 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
             <h3 className="font-display text-sm font-extrabold text-slate-900">
               {t(UI_COPY.footer.languageTitle, lang)}
             </h3>
-            <div className="mt-3 inline-flex items-center rounded-full border border-slate-200/80 bg-white/75 p-0.5 backdrop-blur-md">
+            <div className="mt-3 inline-flex items-center rounded-full border border-slate-200/80 bg-white/65 p-0.5 backdrop-blur-md">
               <a
                 href="/"
                 hrefLang="uk-UA"
@@ -110,8 +110,8 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
                 aria-current={lang === 'uk' ? 'page' : undefined}
                 className={`inline-flex min-h-[34px] items-center rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer ${
                   lang === 'uk'
-                    ? 'bg-[#E6F5FE] text-[#0068A3]'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'border border-slate-200/80 bg-white text-[#0068A3] shadow-xs'
+                    : 'border border-transparent text-slate-600 hover:text-slate-900'
                 }`}
               >
                 UA
@@ -126,8 +126,8 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
                 aria-current={lang === 'ru' ? 'page' : undefined}
                 className={`inline-flex min-h-[34px] items-center rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer ${
                   lang === 'ru'
-                    ? 'bg-[#E6F5FE] text-[#0068A3]'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'border border-slate-200/80 bg-white text-[#0068A3] shadow-xs'
+                    : 'border border-transparent text-slate-600 hover:text-slate-900'
                 }`}
               >
                 RU

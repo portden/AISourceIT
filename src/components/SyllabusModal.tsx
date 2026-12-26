@@ -150,7 +150,7 @@ export function SyllabusModal({
           </div>
         </div>
 
-        <div className="mt-6 rounded-[20px] border border-orange-200/70 bg-orange-50/65 p-4 text-sm text-slate-800">
+        <div className="well-recessed-glass mt-6 rounded-[20px] p-4 text-sm text-slate-800">
           <span className="font-bold text-[#D96200]">
             {t(UI_COPY.modal.outcomeHeading, lang)}{' '}
           </span>

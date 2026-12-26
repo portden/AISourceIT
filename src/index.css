@@ -5,7 +5,7 @@
   --font-sans: "Onest", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Airy White & Frosted Glass — Corporate SOURCE iT Palette */
+  /* Crisp Luminous Glass — Bright Sky Cyan & Sunny Orange SOURCE iT Palette */
   --color-brand-sky: #00aeef;
   --color-brand-sky-deep: #0077c2;
   --color-brand-orange: #f58220;
@@ -22,6 +22,10 @@
     color: #0f172a;
   }
 
+  body {
+    background-color: #ffffff;
+  }
+
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
@@ -32,30 +36,38 @@
 }
 
 /* ============================================================================
-   SOURCE iT — Luminous White & Frosted Glass Design System
-   Lots of crisp white space, soft translucent glass layers, airy light halos
+   SOURCE iT — Crisp Luminous Glass Section Rhythm
+   Clear, fresh, optimistic separation over the slow white + blue mechanisms video
+   NO muddy dark overlays, NO dusty pink/brown tints — pure sky cyan & bright amber
    ============================================================================ */
 
-/* Airy Translucent Section Surfaces revealing the ambient AI video behind frosted glass */
-.bg-atmospheric {
-  background-color: rgba(255, 255, 255, 0.24);
-  background-image:
-    radial-gradient(ellipse 56% 46% at 86% 12%, rgba(0, 174, 239, 0.06) 0%, transparent 65%),
-    radial-gradient(ellipse 46% 42% at 12% 84%, rgba(245, 130, 32, 0.05) 0%, transparent 65%);
-}
-
+/* Open crystal band — lets the slow blue mechanisms & stars shine clearly */
 .bg-hero-studio {
-  background-color: rgba(255, 255, 255, 0.14);
-  background-image:
-    radial-gradient(ellipse 58% 58% at 78% 36%, rgba(0, 174, 239, 0.09) 0%, transparent 68%),
-    radial-gradient(ellipse 42% 46% at 14% 16%, rgba(245, 130, 32, 0.06) 0%, transparent 64%);
+  background-color: transparent;
 }
 
+.bg-atmospheric {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Fresh crisp ice-sky glass band for alternating sections */
 .bg-blue-volumetric-band {
-  background-color: rgba(241, 249, 255, 0.34);
-  background-image:
-    radial-gradient(ellipse 52% 62% at 14% 18%, rgba(0, 174, 239, 0.10) 0%, transparent 65%),
-    radial-gradient(ellipse 46% 58% at 88% 82%, rgba(245, 130, 32, 0.08) 0%, transparent 65%);
+  background-color: rgba(196, 234, 255, 0.42);
+  background-image: linear-gradient(
+    180deg,
+    rgba(214, 242, 255, 0.42) 0%,
+    rgba(190, 232, 255, 0.46) 50%,
+    rgba(214, 242, 255, 0.38) 100%
+  );
+  border-top: 1px solid rgba(0, 174, 239, 0.3);
+  border-bottom: 1px solid rgba(0, 174, 239, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Crisp warm sunny-accent hairline seam (never muddy!) */
+.section-band-clear {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
 }
 
 /* Legacy helpers disabled */
@@ -74,32 +86,32 @@
   color: #0082c8;
 }
 
-/* Frosted Translucent Sticky Header */
+/* Clear Frosted White Sticky Header */
 .header-glass-dock {
-  background: rgba(255, 255, 255, 0.68);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid rgba(0, 174, 239, 0.14);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
 }
 
 .header-glass-dock-scrolled {
-  background: rgba(255, 255, 255, 0.8);
-  border-bottom: 1px solid rgba(203, 224, 240, 0.65);
-  box-shadow: 0 8px 28px -12px rgba(15, 45, 80, 0.08);
-  backdrop-filter: blur(22px) saturate(170%);
-  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(0, 174, 239, 0.24);
+  box-shadow: 0 10px 28px -18px rgba(0, 119, 194, 0.22);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
 }
 
-/* Pure White & Frosted Glass Cards */
+/* Crisp Pure White Glass Cards (high contrast over both white & ice-sky bands) */
 .volumetric-card-white {
-  background: rgba(255, 255, 255, 0.68);
-  border: 1px solid rgba(226, 236, 246, 0.9);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(168, 216, 246, 0.76);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 10px 30px -12px rgba(15, 45, 80, 0.07),
-    0 2px 6px rgba(15, 45, 80, 0.03);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 14px 34px -16px rgba(0, 108, 176, 0.14),
+    0 2px 6px rgba(15, 23, 42, 0.03);
   transition:
     transform 220ms cubic-bezier(0.2, 0, 0, 1),
     box-shadow 220ms cubic-bezier(0.2, 0, 0, 1),
@@ -108,74 +120,75 @@
 }
 
 .volumetric-card-white-interactive:hover {
-  background: rgba(255, 255, 255, 0.84);
-  border-color: rgba(147, 209, 245, 0.85);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(0, 174, 239, 0.52);
   box-shadow:
     inset 0 1px 0 #ffffff,
-    0 18px 40px -14px rgba(0, 119, 194, 0.14),
-    0 4px 10px rgba(15, 45, 80, 0.04);
+    0 22px 44px -18px rgba(0, 130, 200, 0.22),
+    0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
-/* Soft Translucent Sky Glass Surface */
+/* Fresh Crystal Sky-Blue Glass Card (luminous, NEVER muddy) */
 .volumetric-card-sky {
-  background: linear-gradient(155deg, rgba(232, 246, 255, 0.82) 0%, rgba(255, 255, 255, 0.72) 100%);
-  border: 1px solid rgba(186, 224, 248, 0.85);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background: linear-gradient(155deg, rgba(224, 245, 255, 0.88) 0%, rgba(255, 255, 255, 0.92) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 14px 36px -14px rgba(0, 119, 194, 0.12);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 16px 38px -16px rgba(0, 140, 212, 0.2);
 }
 
-/* Soft Translucent Orange Glass Surface */
+/* Bright Sunny-Orange Glass Card (clean citrus glow, NEVER dark/pink) */
 .volumetric-card-orange {
-  background: linear-gradient(155deg, rgba(255, 243, 232, 0.84) 0%, rgba(255, 255, 255, 0.74) 100%);
-  border: 1px solid rgba(252, 210, 172, 0.85);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background: linear-gradient(155deg, rgba(255, 246, 232, 0.9) 0%, rgba(255, 255, 255, 0.94) 100%);
+  border: 1px solid rgba(251, 176, 98, 0.58);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 14px 36px -14px rgba(245, 130, 32, 0.12);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 16px 38px -16px rgba(245, 130, 32, 0.18);
 }
 
 .volumetric-card-deep {
-  background: linear-gradient(155deg, rgba(240, 248, 255, 0.86) 0%, rgba(255, 255, 255, 0.74) 100%);
-  border: 1px solid rgba(196, 224, 244, 0.9);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background: linear-gradient(155deg, rgba(226, 245, 255, 0.86) 0%, rgba(255, 255, 255, 0.92) 100%);
+  border: 1px solid rgba(125, 204, 245, 0.6);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 14px 34px -14px rgba(15, 45, 80, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 16px 38px -16px rgba(0, 119, 194, 0.16);
 }
 
-/* Hero Airy Glass Display Frame */
+/* Hero Clear White Glass Photo Frame */
 .hero-stage-shell {
-  background:
-    radial-gradient(ellipse 68% 60% at 30% 24%, rgba(56, 198, 255, 0.28) 0%, transparent 62%),
-    linear-gradient(155deg, #0ea5e9 0%, #0284c7 62%, #0369a1 100%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(147, 211, 245, 0.65);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
   box-shadow:
-    0 0 0 8px rgba(255, 255, 255, 0.52),
-    0 24px 60px -18px rgba(2, 132, 199, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 24px 56px -22px rgba(0, 119, 194, 0.2),
+    0 4px 14px rgba(15, 23, 42, 0.04);
 }
 
-/* Frosted Translucent Inset Wells */
+/* Crisp Clean Inset Wells */
 .well-recessed-light {
-  background: rgba(244, 249, 254, 0.72);
-  border: 1px solid rgba(214, 230, 244, 0.75);
+  background: rgba(244, 250, 255, 0.78);
+  border: 1px solid rgba(196, 224, 244, 0.75);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .well-recessed-glass {
-  background: rgba(255, 255, 255, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(196, 224, 244, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 4px 16px -8px rgba(0, 88, 145, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 4px 14px -10px rgba(0, 119, 194, 0.12);
 }
 
 .spotlight-surface {
@@ -189,7 +202,7 @@
   position: relative;
 }
 
-/* Translucent Hover Pill Nav Links */
+/* Clean Transparent Hover Nav Links */
 .nav-link-depth {
   position: relative;
   border-radius: 9999px;
@@ -199,11 +212,11 @@
 }
 
 .nav-link-depth:hover {
-  background-color: rgba(0, 174, 239, 0.08);
+  background-color: rgba(0, 174, 239, 0.09);
   color: #0077c2;
 }
 
-/* Clean Luminous Glass Pill Buttons */
+/* Crisp Accent Glass Pill Buttons */
 .btn-3d-orange {
   position: relative;
   overflow: hidden;
@@ -265,22 +278,22 @@
   position: relative;
   overflow: hidden;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(203, 219, 234, 0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(160, 208, 240, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 4px 14px -8px rgba(15, 45, 80, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 4px 14px -8px rgba(0, 119, 194, 0.14);
   transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 160ms ease;
 }
 
 .btn-3d-white:hover {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: rgba(0, 174, 239, 0.45);
+  background: #ffffff;
+  border-color: rgba(0, 174, 239, 0.65);
   box-shadow:
     inset 0 1px 0 #ffffff,
-    0 8px 20px -10px rgba(0, 119, 194, 0.16);
+    0 8px 20px -10px rgba(0, 130, 200, 0.22);
   transform: translateY(-1px);
 }
 
@@ -295,7 +308,7 @@
   transform: scale(0);
   pointer-events: none;
   background-color: currentColor;
-  opacity: 0.16;
+  opacity: 0.14;
   animation: m3RippleExpand 520ms cubic-bezier(0.2, 0, 0, 1) forwards;
 }
 
@@ -306,7 +319,7 @@
   }
 }
 
-/* Frosted Airy Range Sliders */
+/* Crisp Clean Range Sliders */
 .slider-3d {
   -webkit-appearance: none;
   appearance: none;
@@ -331,7 +344,7 @@
 
 .slider-3d-orange::-webkit-slider-thumb:hover {
   transform: scale(1.1);
-  box-shadow: 0 0 0 6px rgba(245, 130, 32, 0.14), 0 4px 12px rgba(245, 130, 32, 0.36);
+  box-shadow: 0 0 0 6px rgba(245, 130, 32, 0.14), 0 4px 12px rgba(245, 130, 32, 0.38);
 }
 
 .slider-3d-orange::-moz-range-thumb {
@@ -359,7 +372,7 @@
 
 .slider-3d-sky::-webkit-slider-thumb:hover {
   transform: scale(1.1);
-  box-shadow: 0 0 0 6px rgba(0, 174, 239, 0.15), 0 4px 12px rgba(0, 153, 223, 0.36);
+  box-shadow: 0 0 0 6px rgba(0, 174, 239, 0.16), 0 4px 12px rgba(0, 153, 223, 0.38);
 }
 
 .slider-3d-sky::-moz-range-thumb {
@@ -377,47 +390,33 @@
   outline-offset: 6px;
 }
 
-/* Frosted White Glass Form Inputs */
+/* Crisp White Glass Form Inputs */
 .input-3d {
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(203, 218, 232, 0.9);
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(182, 212, 234, 0.9);
   border-radius: 14px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1);
   color: #0f172a;
   transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
 .input-3d:hover {
-  border-color: rgba(125, 194, 238, 0.9);
-  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(56, 189, 248, 0.85);
+  background: #ffffff;
 }
 
 .input-3d:focus,
 .input-3d:focus-within {
   background: #ffffff;
   border-color: #0099df;
-  box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.14);
+  box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.15);
 }
 
 .tilt-card-inner {
   transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
   will-change: transform;
-}
-
-.hero-sculpture-float {
-  animation: heroFloat 6s ease-in-out infinite;
-  will-change: transform;
-}
-
-@keyframes heroFloat {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
 }
 
 .below-fold-section {
@@ -434,7 +433,6 @@
   .btn-3d-sky-sm,
   .btn-3d-white,
   .tilt-card-inner,
-  .hero-sculpture-float,
   .m3-ripple {
     transition: none;
     animation: none;

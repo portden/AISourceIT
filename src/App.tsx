@@ -64,7 +64,7 @@ export default function App({ initialLang }: AppProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FCFDFF] text-slate-950">
+    <div className="relative min-h-screen bg-white text-slate-950">
       <AmbientAiVideo />
 
       <Header

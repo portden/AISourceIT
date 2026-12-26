@@ -190,19 +190,10 @@ export function EnrollmentSection({
   return (
     <section
       id="enroll"
-      className="bg-atmospheric below-fold-section relative scroll-mt-20 overflow-hidden border-t border-slate-100 py-20 sm:py-24"
+      className="bg-atmospheric below-fold-section relative scroll-mt-20 overflow-hidden py-20 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[12%] top-16 h-80 w-80 rounded-full bg-[#00AEEF]/16 blur-[100px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[10%] bottom-10 h-80 w-80 rounded-full bg-[#F58220]/14 blur-[100px]"
-      />
-
       <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[32px] border border-white/90 bg-gradient-to-br from-[#EAF6FF]/78 via-white/68 to-[#FFF3E8]/72 p-6 shadow-[inset_0_1px_0_#fff,0_22px_56px_-22px_rgba(0,95,155,0.16)] backdrop-blur-2xl sm:p-10 lg:p-12">
+        <div className="relative overflow-hidden rounded-[32px] border border-sky-200/80 bg-gradient-to-br from-[#DDF3FF]/88 via-white/90 to-[#FFF3E0]/86 p-6 shadow-[inset_0_1px_0_#fff,0_24px_56px_-22px_rgba(0,119,194,0.18)] backdrop-blur-2xl sm:p-10 lg:p-12">
           <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             {/* Left Copy */}
             <div className="lg:col-span-5">
@@ -222,7 +213,7 @@ export function EnrollmentSection({
               <ul className="mt-8 space-y-4 text-sm font-semibold text-slate-700">
                 {UI_COPY.enrollmentSection.highlights.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3.5">
-                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-orange-200/80 bg-white/85 text-[#E06A05] shadow-xs backdrop-blur-sm">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-200/80 bg-white/85 text-[#E06A05] shadow-xs backdrop-blur-sm">
                       <Check className="h-4 w-4 stroke-[2.5]" aria-hidden="true" />
                     </span>
                     <span className="leading-relaxed">{t(item, lang)}</span>
@@ -231,15 +222,15 @@ export function EnrollmentSection({
               </ul>
             </div>
 
-            {/* Right Luminous White Glass Form */}
-            <div className="rounded-[26px] border border-white/95 bg-white/82 p-6 text-slate-900 shadow-[inset_0_1px_0_#fff,0_14px_38px_-14px_rgba(15,45,80,0.1)] backdrop-blur-xl sm:p-8 lg:col-span-7">
+            {/* Right Pure White Glass Form */}
+            <div className="rounded-[26px] border border-slate-200/80 bg-white/80 p-6 text-slate-900 shadow-[inset_0_1px_0_#fff,0_14px_38px_-16px_rgba(15,23,42,0.1)] backdrop-blur-xl sm:p-8 lg:col-span-7">
               {submittedData ? (
                 <div
                   role="status"
                   className="py-4 text-left"
                   data-testid="enrollment-success"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sky-50 text-[#0082C8] ring-1 ring-sky-200/70">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-slate-200/80 bg-white text-[#0082C8]">
                     <Check className="h-6 w-6 stroke-[2.5]" aria-hidden="true" />
                   </div>
                   <h3 className="font-display mt-4 text-2xl font-extrabold text-slate-900">
@@ -440,7 +431,7 @@ export function EnrollmentSection({
                             UI_COPY.enrollmentSection.form.phoneCountryLabel,
                             lang
                           )}: ${t(selectedCountry.name, lang)} (${selectedCountry.dialCode})`}
-                          className="flex shrink-0 items-center gap-2 rounded-l-[13px] border-r border-slate-200/80 bg-white/55 px-3.5 text-sm font-bold text-slate-800 transition-colors hover:bg-sky-50/70 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#00AEEF]"
+                          className="flex shrink-0 items-center gap-2 rounded-l-[13px] border-r border-slate-200/80 bg-white/60 px-3.5 text-sm font-bold text-slate-800 transition-colors hover:bg-white cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#00AEEF]"
                         >
                           <CountryFlag code={selectedCountry.code} />
                           <span className="tabular-nums">
@@ -484,7 +475,7 @@ export function EnrollmentSection({
                       </div>
 
                       {countryDropdownOpen && (
-                        <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-[20px] border border-sky-100 bg-white/95 shadow-[0_14px_38px_-10px_rgba(15,45,80,0.18)] backdrop-blur-xl">
+                        <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-[20px] border border-slate-200/80 bg-white/95 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.16)] backdrop-blur-xl">
                           <div className="border-b border-slate-100 p-2.5">
                             <div className="relative flex items-center">
                               <Search
@@ -546,8 +537,8 @@ export function EnrollmentSection({
                                       }}
                                       className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-sm transition-colors cursor-pointer ${
                                         isSelected
-                                          ? 'bg-sky-50/90 font-bold text-[#0077C2]'
-                                          : 'font-medium text-slate-700 hover:bg-slate-50'
+                                          ? 'bg-slate-50 font-bold text-[#0077C2]'
+                                          : 'font-medium text-slate-700 hover:bg-slate-50/70'
                                       }`}
                                     >
                                       <span className="flex min-w-0 items-center gap-2.5">
@@ -635,8 +626,8 @@ export function EnrollmentSection({
                             aria-pressed={active}
                             className={`inline-flex min-h-[46px] grow basis-[175px] items-center justify-center gap-1.5 rounded-full border px-4 py-2 text-center text-xs font-bold leading-tight backdrop-blur-md transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00AEEF] sm:text-sm ${
                               active
-                                ? 'border-[#9CD6F7] bg-[#E6F5FE]/90 text-[#0068A3] shadow-[inset_0_1px_0_#fff]'
-                                : 'border-slate-200/80 bg-white/65 text-slate-700 hover:bg-white'
+                                ? 'border-[#00AEEF]/65 bg-white text-[#0068A3] shadow-[inset_0_1px_0_#fff,0_4px_12px_-6px_rgba(15,23,42,0.12)]'
+                                : 'border-slate-200/80 bg-white/55 text-slate-700 hover:bg-white'
                             }`}
                           >
                             {active && (
@@ -677,7 +668,7 @@ export function EnrollmentSection({
                   {submitError && (
                     <div
                       role="alert"
-                      className="rounded-xl border border-orange-200 bg-orange-50/90 px-4 py-3 text-xs font-semibold leading-relaxed text-[#9A3412]"
+                      className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold leading-relaxed text-[#C95702]"
                     >
                       {submitError}
                     </div>

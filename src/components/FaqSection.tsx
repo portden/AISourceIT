@@ -17,16 +17,8 @@ export function FaqSection({ lang }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="bg-blue-volumetric-band below-fold-section relative scroll-mt-20 overflow-hidden border-t border-sky-100/70 py-20 sm:py-24"
+      className="bg-blue-volumetric-band below-fold-section relative scroll-mt-20 overflow-hidden py-20 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[15%] top-12 h-64 w-64 rounded-full bg-[#00AEEF]/12 blur-[95px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[10%] bottom-10 h-64 w-64 rounded-full bg-[#F58220]/10 blur-[95px]"
-      />
 
       <div className="relative z-10 mx-auto max-w-[960px] px-4 sm:px-6 lg:px-8">
         <div className="text-center">
@@ -51,8 +43,8 @@ export function FaqSection({ lang }: FaqSectionProps) {
                 key={item.id}
                 className={`overflow-hidden rounded-[22px] border backdrop-blur-xl transition-all duration-200 ${
                   isOpen
-                    ? 'border-sky-200/90 bg-white/86 shadow-[inset_0_1px_0_#fff,0_14px_32px_-14px_rgba(0,119,194,0.14)]'
-                    : 'border-white/90 bg-white/62 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_18px_-10px_rgba(15,45,80,0.08)] hover:bg-white/80'
+                    ? 'border-[#00AEEF]/45 border-l-[4px] border-l-[#00AEEF] bg-white/95 shadow-[inset_0_1px_0_#fff,0_16px_34px_-16px_rgba(0,130,200,0.2)]'
+                    : 'border-sky-200/75 bg-white/80 shadow-[inset_0_1px_0_#fff,0_4px_16px_-10px_rgba(0,108,176,0.1)] hover:bg-white'
                 }`}
               >
                 <h3 className="m-0">
@@ -80,8 +72,8 @@ export function FaqSection({ lang }: FaqSectionProps) {
                     <span
                       className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-200 ${
                         isOpen
-                          ? 'border-orange-200/60 bg-[#F58220] text-white shadow-[0_4px_12px_-4px_rgba(245,130,32,0.5)]'
-                          : 'border-sky-100 bg-white/80 text-[#0082C8]'
+                          ? 'border-transparent bg-[#F58220] text-white shadow-[0_4px_12px_-4px_rgba(245,130,32,0.45)]'
+                          : 'border-slate-200/80 bg-white/80 text-[#0082C8]'
                       }`}
                     >
                       <ChevronDown
@@ -103,7 +95,7 @@ export function FaqSection({ lang }: FaqSectionProps) {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <div className="border-t border-slate-100/90 bg-white/50 px-5 pb-5 pt-4 text-sm leading-relaxed text-slate-600 sm:pl-14 sm:pr-7 sm:text-base">
+                    <div className="border-t border-slate-200/60 bg-white/50 px-5 pb-5 pt-4 text-sm leading-relaxed text-slate-600 sm:pl-14 sm:pr-7 sm:text-base">
                       {t(item.answer, lang)}
                     </div>
                   </div>

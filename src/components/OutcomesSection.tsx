@@ -22,16 +22,8 @@ export function OutcomesSection({ lang }: OutcomesSectionProps) {
   return (
     <section
       id="outcomes"
-      className="bg-atmospheric below-fold-section relative scroll-mt-20 overflow-hidden border-t border-slate-100 py-20 sm:py-24"
+      className="bg-atmospheric below-fold-section relative scroll-mt-20 overflow-hidden py-20 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[10%] top-16 h-72 w-72 rounded-full bg-[#00AEEF]/10 blur-[95px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[8%] bottom-10 h-72 w-72 rounded-full bg-[#F58220]/9 blur-[95px]"
-      />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
@@ -60,10 +52,10 @@ export function OutcomesSection({ lang }: OutcomesSectionProps) {
                 key={item.id}
                 itemScope
                 itemType="https://schema.org/Review"
-                className={`group flex h-full flex-col justify-between rounded-[28px] p-7 hover:-translate-y-1 ${
+                className={`group flex h-full flex-col justify-between rounded-[28px] border-t-[3px] p-7 hover:-translate-y-1 ${
                   isOrange
-                    ? 'volumetric-card-orange lg:-translate-y-2'
-                    : 'volumetric-card-white volumetric-card-white-interactive'
+                    ? 'volumetric-card-orange border-t-[#F58220] lg:-translate-y-2'
+                    : 'volumetric-card-white volumetric-card-white-interactive border-t-[#00AEEF]'
                 }`}
               >
                 <meta itemProp="datePublished" content={item.datePublished} />
@@ -105,7 +97,7 @@ export function OutcomesSection({ lang }: OutcomesSectionProps) {
                       itemScope
                       itemType="https://schema.org/Rating"
                       aria-label={t(UI_COPY.outcomesSection.ratingAriaLabel, lang)}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-orange-200/70 bg-white/75 px-2.5 py-0.5 text-xs font-extrabold text-[#C95A00] backdrop-blur-sm"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-slate-200/80 bg-white/80 px-2.5 py-0.5 text-xs font-extrabold text-[#C95A00] backdrop-blur-sm"
                     >
                       <meta
                         itemProp="ratingValue"
@@ -154,13 +146,7 @@ export function OutcomesSection({ lang }: OutcomesSectionProps) {
                       </span>
                     </div>
 
-                    <div
-                      className={`rounded-[20px] border p-4 backdrop-blur-md ${
-                        isOrange
-                          ? 'border-orange-200/70 bg-white/75'
-                          : 'border-sky-200/70 bg-white/75'
-                      }`}
-                    >
+                    <div className="rounded-[20px] border border-slate-200/75 bg-white/72 p-4 backdrop-blur-md">
                       <p className="text-slate-800">
                         <span
                           className={`font-bold ${
@@ -191,10 +177,8 @@ export function OutcomesSection({ lang }: OutcomesSectionProps) {
                     {showFallback ? (
                       <div
                         aria-hidden="true"
-                        className={`flex h-full w-full items-center justify-center rounded-full text-sm font-extrabold ${
-                          isOrange
-                            ? 'bg-orange-50 text-[#D96200]'
-                            : 'bg-sky-50 text-[#0077C2]'
+                        className={`flex h-full w-full items-center justify-center rounded-full bg-white text-sm font-extrabold ${
+                          isOrange ? 'text-[#D96200]' : 'text-[#0077C2]'
                         }`}
                       >
                         {getInitials(authorName)}

@@ -36,16 +36,8 @@ export function CoursesSection({
   return (
     <section
       id="programs"
-      className="bg-atmospheric relative scroll-mt-4 overflow-hidden py-18 sm:scroll-mt-2 sm:py-24"
+      className="bg-blue-volumetric-band relative scroll-mt-4 overflow-hidden py-18 sm:scroll-mt-2 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-20 top-40 h-72 w-72 rounded-full bg-[#00AEEF]/10 blur-[90px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-20 bottom-20 h-80 w-80 rounded-full bg-[#F58220]/9 blur-[95px]"
-      />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -79,8 +71,8 @@ export function CoursesSection({
                   aria-pressed={active}
                   className={`inline-flex min-h-[40px] items-center rounded-full px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 cursor-pointer backdrop-blur-md transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00AEEF] ${
                     active
-                      ? 'bg-[#E6F5FE]/90 text-[#0068A3] border border-[#9CD6F7] shadow-[inset_0_1px_0_#fff,0_4px_12px_-6px_rgba(0,119,194,0.22)]'
-                      : 'bg-white/65 text-slate-600 border border-slate-200/80 hover:bg-white/95 hover:text-slate-900'
+                      ? 'bg-[#0095D9] text-white border border-transparent shadow-[0_6px_16px_-6px_rgba(0,149,217,0.5)]'
+                      : 'bg-white/85 text-slate-700 border border-sky-200/80 hover:bg-white hover:border-[#00AEEF]/60 hover:text-[#0077C2]'
                   }`}
                 >
                   {t(UI_COPY.coursesSection.filters[category], lang)}
@@ -254,10 +246,10 @@ export function CoursesSection({
                                 {showInstructorFallback ? (
                                   <span
                                     aria-hidden="true"
-                                    className={`flex h-full w-full items-center justify-center rounded-full text-xs font-extrabold ${
+                                    className={`flex h-full w-full items-center justify-center rounded-full bg-white text-xs font-extrabold ${
                                       isOrange
-                                        ? 'bg-orange-50 text-[#C95A00]'
-                                        : 'bg-sky-50 text-[#006AA8]'
+                                        ? 'text-[#C95A00]'
+                                        : 'text-[#006AA8]'
                                     }`}
                                   >
                                     {getInitials(instructorName)}

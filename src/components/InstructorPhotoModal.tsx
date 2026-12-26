@@ -58,7 +58,7 @@ export function InstructorPhotoModal({
           <X className="h-5 w-5" />
         </button>
 
-        <div className="aspect-square w-full overflow-hidden bg-sky-50">
+        <div className="aspect-square w-full overflow-hidden bg-white">
           <img
             src={photoSrc}
             alt={instructorName}

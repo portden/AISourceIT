@@ -89,34 +89,34 @@ export function Header({ lang, onChangeLang, onEnrollClick }: HeaderProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-sky-100/80 bg-white/88 px-4 pb-5 pt-4 backdrop-blur-xl shadow-[0_14px_32px_-12px_rgba(15,45,80,0.12)] md:hidden">
+        <div className="border-t border-slate-200/70 bg-white/90 px-4 pb-5 pt-4 backdrop-blur-2xl shadow-[0_14px_32px_-14px_rgba(15,23,42,0.12)] md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={handleMobileNav}
-                className="flex min-h-[44px] items-center rounded-full px-4 text-base font-semibold text-slate-800 transition-colors hover:bg-sky-50/80 hover:text-[#0077C2]"
+                className="flex min-h-[44px] items-center rounded-full px-4 text-base font-semibold text-slate-800 transition-colors hover:bg-slate-900/[0.04] hover:text-[#0077C2]"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-200/60 pt-4">
             <div
               role="group"
               aria-label={t(UI_COPY.langSwitcher.label, lang)}
-              className="inline-flex overflow-hidden rounded-full border border-slate-200/80 bg-white/75 backdrop-blur-md"
+              className="inline-flex overflow-hidden rounded-full border border-slate-200/80 bg-white/70 p-0.5 backdrop-blur-md"
             >
               <button
                 type="button"
                 onClick={() => onChangeLang('uk')}
                 aria-pressed={lang === 'uk'}
-                className={`min-h-[40px] px-4 text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                className={`min-h-[38px] rounded-full px-4 text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   lang === 'uk'
-                    ? 'bg-sky-100/90 text-[#005B8F]'
-                    : 'text-slate-600 hover:bg-slate-50'
+                    ? 'border border-slate-200/80 bg-white text-[#005B8F] shadow-xs'
+                    : 'border border-transparent text-slate-600 hover:text-slate-900'
                 }`}
               >
                 UA
@@ -125,10 +125,10 @@ export function Header({ lang, onChangeLang, onEnrollClick }: HeaderProps) {
                 type="button"
                 onClick={() => onChangeLang('ru')}
                 aria-pressed={lang === 'ru'}
-                className={`min-h-[40px] border-l border-slate-200/80 px-4 text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                className={`min-h-[38px] rounded-full px-4 text-sm font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   lang === 'ru'
-                    ? 'bg-sky-100/90 text-[#005B8F]'
-                    : 'text-slate-600 hover:bg-slate-50'
+                    ? 'border border-slate-200/80 bg-white text-[#005B8F] shadow-xs'
+                    : 'border border-transparent text-slate-600 hover:text-slate-900'
                 }`}
               >
                 RU

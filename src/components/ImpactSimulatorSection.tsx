@@ -31,16 +31,8 @@ export function ImpactSimulatorSection({
   return (
     <section
       id="calculator"
-      className="bg-atmospheric below-fold-section relative scroll-mt-20 overflow-hidden py-20 sm:py-24"
+      className="bg-blue-volumetric-band below-fold-section relative scroll-mt-20 overflow-hidden py-20 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[12%] top-12 h-72 w-72 rounded-full bg-[#00AEEF]/14 blur-[95px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[8%] bottom-10 h-64 w-64 rounded-full bg-[#F58220]/10 blur-[90px]"
-      />
 
       <div className="relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="volumetric-card-white rounded-[32px] p-6 sm:p-10">
@@ -133,8 +125,8 @@ export function ImpactSimulatorSection({
                           aria-pressed={active}
                           className={`flex min-h-[76px] flex-col items-start justify-center rounded-[20px] px-4 py-3 text-left backdrop-blur-md cursor-pointer transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00AEEF] ${
                             active
-                              ? 'bg-[#E6F5FE]/90 border border-[#7AC8F5] text-[#005B8F] shadow-[inset_0_1px_0_#fff,0_6px_16px_-8px_rgba(0,119,194,0.2)]'
-                              : 'bg-white/65 border border-slate-200/80 text-slate-800 hover:bg-white/95'
+                              ? 'bg-[#E6F7FF] border border-[#00AEEF]/75 text-[#005B8F] shadow-[inset_0_1px_0_#fff,0_8px_18px_-10px_rgba(0,149,217,0.28)]'
+                              : 'bg-white/85 border border-slate-200/85 text-slate-800 hover:bg-white hover:border-sky-300/70'
                           }`}
                         >
                           <span className="flex w-full items-center justify-between gap-1 text-sm font-bold whitespace-nowrap">
@@ -154,7 +146,7 @@ export function ImpactSimulatorSection({
               </div>
             </div>
 
-            {/* Right Luminous Frosted Sky Glass Summary */}
+            {/* Right Crisp Sky Glass Summary */}
             <div className="lg:col-span-5">
               <div className="volumetric-card-sky rounded-[28px] p-6 text-slate-900 sm:p-7">
                 <div className="grid grid-cols-2 gap-3.5">
@@ -192,7 +184,7 @@ export function ImpactSimulatorSection({
                       ~{result.paybackWeeks} {t(UI_COPY.calculatorSection.weeksShort, lang)}
                     </span>
                   </div>
-                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-sky-100/90">
+                  <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
                     <div
                       className="h-full rounded-full bg-gradient-to-r from-[#F58220] to-[#00AEEF] transition-all duration-300 ease-out"
                       style={{ width: `${efficiencyRatio}%` }}
@@ -200,7 +192,7 @@ export function ImpactSimulatorSection({
                   </div>
                 </div>
 
-                <div className="mt-5 border-t border-sky-200/70 pt-5">
+                <div className="mt-5 border-t border-slate-200/70 pt-5">
                   <p className="text-xs font-medium text-slate-500">
                     {t(UI_COPY.calculatorSection.recommendedPrefix, lang)}
                   </p>

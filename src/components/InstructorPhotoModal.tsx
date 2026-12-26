@@ -39,32 +39,26 @@ export function InstructorPhotoModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/35 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="instructor-photo-modal-name"
       onClick={onClose}
     >
       <div
-        className="volumetric-card-white relative w-full max-w-md overflow-hidden rounded-3xl shadow-2xl"
+        className="relative w-full max-w-md overflow-hidden rounded-[30px] border border-white/95 bg-white/90 shadow-[inset_0_1px_0_#fff,0_26px_64px_-16px_rgba(15,45,80,0.28)] backdrop-blur-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div
-          className={`h-1.5 w-full ${
-            isOrange ? 'bg-[#F58220]' : 'bg-[#00AEEF]'
-          }`}
-        />
-
         <button
           type="button"
           onClick={onClose}
           aria-label={t(UI_COPY.modal.closePhotoLabel, lang)}
-          className="btn-3d-white absolute right-4 top-5 z-10 inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-900 shadow-md cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00AEEF]"
+          className="btn-3d-white absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full text-slate-800 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00AEEF]"
         >
           <X className="h-5 w-5" />
         </button>
 
-        <div className="aspect-square w-full overflow-hidden bg-slate-100">
+        <div className="aspect-square w-full overflow-hidden bg-sky-50">
           <img
             src={photoSrc}
             alt={instructorName}
@@ -79,19 +73,19 @@ export function InstructorPhotoModal({
         </div>
 
         <div className="p-5 sm:p-6">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+          <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             {t(UI_COPY.coursesSection.instructorLabel, lang)} ·{' '}
             {t(course.title, lang)}
           </div>
           <h3
             id="instructor-photo-modal-name"
-            className="font-display mt-1 text-xl font-extrabold tracking-tight text-slate-950"
+            className="font-display mt-1 text-xl font-extrabold tracking-tight text-slate-900"
           >
             {instructorName}
           </h3>
           <div
             className={`mt-0.5 text-sm font-bold ${
-              isOrange ? 'text-[#D96200]' : 'text-[#0082C2]'
+              isOrange ? 'text-[#E06A05]' : 'text-[#0082C8]'
             }`}
           >
             {t(course.instructor.role, lang)}

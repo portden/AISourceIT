@@ -9,67 +9,67 @@ interface FooterProps {
 
 export function Footer({ lang, onChangeLang }: FooterProps) {
   return (
-    <footer className="below-fold-section border-t border-sky-100 bg-white py-12">
+    <footer className="below-fold-section relative border-t border-slate-100 bg-white/85 py-14 backdrop-blur-lg">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <a
               href="#top"
               aria-label="SOURCE iT"
-              className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00AEEF]"
+              className="inline-flex items-center transition-opacity duration-150 hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00AEEF]"
             >
               <SourceItLogo withTagline className="h-12 w-auto" />
             </a>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-500">
               {t(UI_COPY.footer.tagline, lang)}
             </p>
-            <address className="mt-2 not-italic text-xs font-medium text-slate-500">
+            <address className="mt-2 not-italic text-xs font-medium text-slate-400">
               {t(UI_COPY.footer.address, lang)}
             </address>
           </div>
 
-          <div className="md:col-span-3">
-            <h3 className="font-display text-sm font-bold text-slate-900">
+          <div className="md:col-span-2">
+            <h3 className="font-display text-sm font-extrabold text-slate-900">
               {t(UI_COPY.footer.navigationTitle, lang)}
             </h3>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600">
+            <ul className="mt-3 space-y-2 text-sm text-slate-500">
               <li>
-                <a href="#programs" className="hover:text-sky-600">
+                <a href="#programs" className="nav-link-depth inline-block hover:text-[#0077C2]">
                   {t(UI_COPY.nav.programs, lang)}
                 </a>
               </li>
               <li>
-                <a href="#methodology" className="hover:text-sky-600">
+                <a href="#methodology" className="nav-link-depth inline-block hover:text-[#0077C2]">
                   {t(UI_COPY.nav.format, lang)}
                 </a>
               </li>
               <li>
-                <a href="#calculator" className="hover:text-sky-600">
+                <a href="#calculator" className="nav-link-depth inline-block hover:text-[#0077C2]">
                   {t(UI_COPY.nav.calculator, lang)}
                 </a>
               </li>
               <li>
-                <a href="#outcomes" className="hover:text-sky-600">
+                <a href="#outcomes" className="nav-link-depth inline-block hover:text-[#0077C2]">
                   {t(UI_COPY.nav.outcomes, lang)}
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-sky-600">
+                <a href="#faq" className="nav-link-depth inline-block hover:text-[#0077C2]">
                   {t(UI_COPY.nav.faq, lang)}
                 </a>
               </li>
             </ul>
           </div>
 
-          <div className="md:col-span-2">
-            <h3 className="font-display text-sm font-bold text-slate-900">
+          <div className="md:col-span-3">
+            <h3 className="font-display text-sm font-extrabold text-slate-900">
               {t(UI_COPY.footer.contactsTitle, lang)}
             </h3>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600">
+            <ul className="mt-3 space-y-2 text-sm text-slate-500">
               <li>
                 <a
                   href="tel:+380665532222"
-                  className="hover:text-sky-600 tabular-nums"
+                  className="nav-link-depth inline-block whitespace-nowrap tabular-nums hover:text-[#0077C2]"
                 >
                   +38 (066) 553-22-22
                 </a>
@@ -77,7 +77,7 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
               <li>
                 <a
                   href="mailto:info@sourceit.com.ua"
-                  className="hover:text-sky-600"
+                  className="nav-link-depth inline-block hover:text-[#0077C2]"
                 >
                   info@sourceit.com.ua
                 </a>
@@ -87,7 +87,7 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
                   href="https://sourceit.com.ua/"
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-sky-600"
+                  className="nav-link-depth inline-block hover:text-[#0077C2]"
                 >
                   sourceit.com.ua
                 </a>
@@ -96,10 +96,10 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
           </div>
 
           <div className="md:col-span-2">
-            <h3 className="font-display text-sm font-bold text-slate-900">
+            <h3 className="font-display text-sm font-extrabold text-slate-900">
               {t(UI_COPY.footer.languageTitle, lang)}
             </h3>
-            <div className="mt-3 inline-flex rounded-xl border border-sky-200 bg-sky-50/60 p-1">
+            <div className="mt-3 inline-flex items-center rounded-full border border-slate-200/80 bg-white/75 p-0.5 backdrop-blur-md">
               <a
                 href="/"
                 hrefLang="uk-UA"
@@ -108,10 +108,10 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
                   onChangeLang('uk');
                 }}
                 aria-current={lang === 'uk' ? 'page' : undefined}
-                className={`inline-flex min-h-[36px] items-center rounded-lg px-3 text-xs font-semibold cursor-pointer ${
+                className={`inline-flex min-h-[34px] items-center rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer ${
                   lang === 'uk'
-                    ? 'bg-sky-600 text-white'
-                    : 'text-slate-700 hover:text-sky-700'
+                    ? 'bg-[#E6F5FE] text-[#0068A3]'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 UA
@@ -124,10 +124,10 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
                   onChangeLang('ru');
                 }}
                 aria-current={lang === 'ru' ? 'page' : undefined}
-                className={`inline-flex min-h-[36px] items-center rounded-lg px-3 text-xs font-semibold cursor-pointer ${
+                className={`inline-flex min-h-[34px] items-center rounded-full px-3.5 text-xs font-bold transition-colors cursor-pointer ${
                   lang === 'ru'
-                    ? 'bg-sky-600 text-white'
-                    : 'text-slate-700 hover:text-sky-700'
+                    ? 'bg-[#E6F5FE] text-[#0068A3]'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 RU
@@ -136,7 +136,7 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-sky-100 pt-6 text-xs text-slate-500">
+        <div className="mt-10 border-t border-slate-100 pt-6 text-xs font-medium text-slate-400">
           {t(UI_COPY.footer.copyright, lang)}
         </div>
       </div>

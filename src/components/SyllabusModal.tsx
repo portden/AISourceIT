@@ -34,19 +34,19 @@ export function SyllabusModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/28 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="syllabus-modal-title"
       onClick={onClose}
     >
       <div
-        className="volumetric-card-white relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-3xl p-6 sm:p-8"
+        className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-[28px] border border-white/95 bg-white/88 p-6 shadow-[inset_0_1px_0_#fff,0_24px_60px_-18px_rgba(15,45,80,0.22)] backdrop-blur-2xl sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-[#0082C2]">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold text-[#0082C8]">
               <span>{t(course.duration, lang)}</span>
               <span aria-hidden="true">·</span>
               <span>{t(course.lessonsCount, lang)}</span>
@@ -55,7 +55,7 @@ export function SyllabusModal({
             </div>
             <h3
               id="syllabus-modal-title"
-              className="font-display mt-2 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl"
+              className="font-display mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl"
             >
               {t(course.title, lang)}
             </h3>
@@ -65,7 +65,7 @@ export function SyllabusModal({
             type="button"
             onClick={onClose}
             aria-label={t(UI_COPY.modal.closeLabel, lang)}
-            className="btn-3d-white inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-800 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00AEEF]"
+            className="btn-3d-white inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-700 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00AEEF]"
           >
             <X className="h-5 w-5" />
           </button>
@@ -75,7 +75,7 @@ export function SyllabusModal({
           {t(course.subtitle, lang)}
         </p>
 
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-sky-100 bg-[#F8FCFF] p-3.5">
+        <div className="well-recessed-light mt-4 flex items-start gap-3.5 rounded-[20px] p-4">
           <button
             type="button"
             onClick={() => onSelectInstructorPhoto(course)}
@@ -91,25 +91,25 @@ export function SyllabusModal({
               loading="lazy"
               decoding="async"
               referrerPolicy="no-referrer"
-              className="h-12 w-12 rounded-full object-cover object-top ring-2 ring-[#00AEEF]/40 transition-transform duration-200 group-hover/avatar:scale-105"
+              className="h-12 w-12 rounded-full object-cover object-top ring-2 ring-[#00AEEF]/45 transition-transform duration-200 group-hover/avatar:scale-105"
             />
             <span
               aria-hidden="true"
-              className="absolute -bottom-0.5 -right-0.5 flex h-4.5 w-4.5 items-center justify-center rounded-full border border-sky-100 bg-white text-slate-700 shadow-xs transition-colors group-hover/avatar:border-[#00AEEF] group-hover/avatar:bg-[#00AEEF] group-hover/avatar:text-white"
+              className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-white bg-white text-slate-700 shadow-xs transition-colors group-hover/avatar:bg-[#0095D9] group-hover/avatar:text-white"
             >
               <ZoomIn className="h-2.5 w-2.5" />
             </span>
           </button>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline gap-x-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 {t(UI_COPY.coursesSection.instructorLabel, lang)}
               </span>
-              <span className="text-xs font-bold text-[#0082C2]">
+              <span className="text-xs font-bold text-[#0082C8]">
                 {t(course.instructor.role, lang)}
               </span>
             </div>
-            <div className="font-display text-sm font-extrabold text-slate-950">
+            <div className="font-display text-sm font-extrabold text-slate-900">
               {t(course.instructor.name, lang)}
             </div>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
@@ -119,17 +119,17 @@ export function SyllabusModal({
         </div>
 
         <div className="mt-6">
-          <h4 className="font-display text-sm font-bold text-slate-950">
+          <h4 className="font-display text-sm font-bold text-slate-900">
             {t(UI_COPY.modal.modulesHeading, lang)}
           </h4>
-          <div className="mt-3 space-y-3.5">
+          <div className="mt-3 space-y-3">
             {course.modules.map((mod, idx) => (
               <div
                 key={mod.id}
-                className="rounded-2xl border border-[#CBE8FB] bg-[#F8FCFF] p-4"
+                className="well-recessed-light rounded-[20px] p-4"
               >
-                <div className="font-display text-base font-extrabold text-slate-950">
-                  <span className="mr-2 text-[#D96200] tabular-nums">
+                <div className="font-display text-base font-extrabold text-slate-900">
+                  <span className="mr-2 text-[#E06A05] tabular-nums">
                     {t(UI_COPY.modal.modulePrefix, lang)} 0{idx + 1}.
                   </span>
                   {t(mod.title, lang)}
@@ -138,7 +138,7 @@ export function SyllabusModal({
                   {mod.topics[lang].map((topic, tIdx) => (
                     <li key={tIdx} className="flex items-start gap-2">
                       <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[#00AEEF]"
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#0099DF]"
                         aria-hidden="true"
                       />
                       <span>{topic}</span>
@@ -150,14 +150,14 @@ export function SyllabusModal({
           </div>
         </div>
 
-        <div className="mt-6 rounded-2xl border border-orange-200 bg-orange-50/70 p-4 text-sm text-slate-800">
-          <span className="font-bold text-[#C95702]">
+        <div className="mt-6 rounded-[20px] border border-orange-200/70 bg-orange-50/65 p-4 text-sm text-slate-800">
+          <span className="font-bold text-[#D96200]">
             {t(UI_COPY.modal.outcomeHeading, lang)}{' '}
           </span>
           {t(course.outcome, lang)}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-sky-100 pt-5">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
           <div>
             <div className="text-xs font-semibold text-slate-500">
               {t(UI_COPY.coursesSection.nextStartLabel, lang)}{' '}
@@ -165,7 +165,7 @@ export function SyllabusModal({
                 {t(course.nextCohort, lang)}
               </span>
             </div>
-            <div className="font-display text-2xl font-extrabold text-slate-950 tabular-nums">
+            <div className="font-display text-2xl font-extrabold text-slate-900 tabular-nums">
               {formatPriceUah(course.priceUah)}{' '}
               <span className="text-sm font-semibold text-slate-500">
                 {t(UI_COPY.coursesSection.currency, lang)}
@@ -179,7 +179,7 @@ export function SyllabusModal({
               onClose();
               onEnroll(course.id);
             }}
-            className="btn-3d-orange inline-flex min-h-[46px] items-center justify-center gap-2 rounded-2xl px-6 py-3 text-sm font-bold text-white whitespace-nowrap cursor-pointer"
+            className="btn-3d-orange inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white whitespace-nowrap cursor-pointer"
           >
             <span>{t(UI_COPY.modal.chooseCourseBtn, lang)}</span>
             <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />

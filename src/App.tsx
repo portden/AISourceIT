@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
+import { AmbientAiVideo } from './components/AmbientAiVideo';
 import { CoursesSection } from './components/CoursesSection';
 import { EnrollmentSection } from './components/EnrollmentSection';
 import { FaqSection } from './components/FaqSection';
@@ -11,6 +12,7 @@ import { VolumetricBenefitsSection } from './components/VolumetricBenefitsSectio
 import { COURSES } from './data/translations';
 import { Course, Language } from './types/i18n';
 import { getInitialLanguage, syncLanguageUrl, syncSeoHead } from './utils/seo';
+import { initMaterialRipples } from './utils/ripple';
 
 const SyllabusModal = lazy(() =>
   import('./components/SyllabusModal').then((m) => ({ default: m.SyllabusModal }))
@@ -40,6 +42,8 @@ export default function App({ initialLang }: AppProps) {
     syncSeoHead(lang);
   }, [lang]);
 
+  useEffect(() => initMaterialRipples(), []);
+
   const scrollToPrograms = () => {
     const target =
       document.getElementById('programs-heading') ??
@@ -60,14 +64,16 @@ export default function App({ initialLang }: AppProps) {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-950">
+    <div className="relative min-h-screen bg-[#FCFDFF] text-slate-950">
+      <AmbientAiVideo />
+
       <Header
         lang={lang}
         onChangeLang={setLang}
         onEnrollClick={() => scrollToEnroll()}
       />
 
-      <main>
+      <main className="relative z-10">
         <HeroSection
           lang={lang}
           onChangeLang={setLang}
@@ -99,7 +105,9 @@ export default function App({ initialLang }: AppProps) {
         />
       </main>
 
-      <Footer lang={lang} onChangeLang={setLang} />
+      <div className="relative z-10">
+        <Footer lang={lang} onChangeLang={setLang} />
+      </div>
 
       {syllabusCourse && (
         <Suspense fallback={null}>
